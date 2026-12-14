@@ -228,7 +228,7 @@ function App() {
                     <i />
                     <i />
                     <i />
-                    <small>{new URL(href).host}</small>
+                    <small>{href}</small>
                   </HStack>
                   <img
                     loading="lazy"
