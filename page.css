@@ -1,32 +1,6 @@
 .landing .logo i {
   border-block: none;
 }
-.landing .site > :last-child {
-  padding-right: 36%;
-}
-.landing .site {
-  top: 6%;
-}
-.landing .site img {
-  height: 10.5rem;
-}
-@media (min-width: 66.01rem) and (max-width: 81rem) {
-  .landing .site > :last-child {
-    padding-right: 42%;
-    font-size: 0.77rem;
-  }
-  .landing .site img {
-    height: 10rem;
-  }
-}
-@media (max-width: 35rem) {
-  .landing .site {
-    top: 1%;
-  }
-  .landing .site img {
-    height: 9rem;
-  }
-}
 body {
   margin: 0;
 }
@@ -118,14 +92,12 @@ body {
     background 0.18s,
     color 0.18s;
 }
-.landing header .btn,
-.landing .example .btn {
+.landing header .btn {
   min-height: 3rem;
   padding-inline: 1.25rem;
   font-size: 0.92rem;
 }
-.landing .outline,
-.landing .plan:not(.selected) .btn {
+.landing .outline {
   background: transparent;
   color: var(--ink);
   border-color: color-mix(in srgb, var(--muted) 55%, transparent);
@@ -204,107 +176,45 @@ body {
 .benefits svg {
   color: var(--accent);
 }
+
 .landing figure {
-  position: relative;
-  height: 34rem;
-  isolation: isolate;
-}
-.landing figure:before {
-  content: "";
-  position: absolute;
-  inset: 6% 3% 3% 8%;
-  border-radius: 50%;
-  background: var(--color-background-muted);
-  z-index: -1;
-}
-.site,
-.phone,
-figcaption {
-  position: absolute;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.site {
-  left: 0;
-  top: 10%;
-  width: 61%;
-  border-radius: var(--round);
-  transform: rotate(-5deg);
-  font: 550 0.9rem/1.25 var(--font-family-body);
-}
-.site > :first-child {
-  padding: 1rem 1.25rem;
-  font-weight: 800;
-}
-.site small {
-  margin-left: auto;
-  margin-right: 21%;
-  color: var(--muted);
-}
-.site img {
-  display: block;
-  width: 100%;
-  height: 12.5rem;
-  object-fit: cover;
-  object-position: 70% 40%;
-}
-.site > :last-child {
-  padding: 1.25rem 26% 1.25rem 1.25rem;
-}
-.site b {
-  font: 500 1.35rem var(--font-family-heading);
-}
-.site strong {
-  white-space: nowrap;
-}
-.book {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
   align-items: center;
-  gap: 0.5rem;
-  background: var(--accent);
-  color: var(--surface);
-  padding: 0.75rem;
-  border-radius: 0.6rem;
+  gap: 1.25rem;
+  position: relative;
+  padding-block: 1.25rem;
 }
 .landing figure .phone {
-  position: absolute;
-  right: 3%;
-  top: 0;
-  width: 17.5rem;
-  height: 33rem;
+  position: relative;
   background: var(--color-background-muted);
-  border: 0.5rem solid var(--ink);
-  outline: thin solid var(--muted);
-  border-radius: 2.6rem;
-  box-shadow:
-    0 0 0 0.15rem var(--ink),
-    var(--shadow);
-  transform: rotate(4deg);
-  font-size: 0.92rem;
-  line-height: 1.35;
+  border: 0.45rem solid var(--ink);
+  border-radius: 2rem;
+  overflow: hidden;
+  font-size: clamp(0.8rem, 1.08vw, 0.95rem);
+  line-height: 1.4;
+  box-shadow: var(--shadow);
 }
-.status,
+.phone:before {
+  content: "";
+  height: 1.8rem;
+  background: var(--surface);
+}
+.bot:before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 36%;
+  width: 28%;
+  height: 0.95rem;
+  background: var(--ink);
+  border-radius: 2rem;
+}
 .bot,
 .input {
   background: var(--surface);
   padding: 0.7rem 1rem;
   font-weight: 800;
-}
-.status {
-  font-size: 0.85rem;
-  padding-inline: 1.35rem;
-}
-.status i {
-  margin: auto;
-  width: 4.7rem;
-  height: 1.22rem;
-  background: var(--ink);
-  border-radius: 2rem;
-}
-.status svg {
-  font-size: 1rem;
 }
 .bot {
   padding: 0.35rem 0.65rem 0.75rem;
@@ -370,28 +280,41 @@ figcaption small {
   border-radius: 2rem;
   left: 32%;
 }
+
 .landing figcaption {
-  right: 1%;
-  bottom: 6%;
-  padding: 1rem 1.25rem;
-  border-radius: 1rem;
-  display: flex;
-  gap: 0.75rem;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  align-items: start;
-  box-shadow: 0 0.7rem 2rem color-mix(in srgb, var(--ink) 22%, transparent);
+  font-size: 0.92rem;
+  padding: 1.25rem;
+  border-radius: var(--round);
+  border: var(--rule);
+  background: var(--surface);
+  position: relative;
 }
-figcaption i {
-  background: var(--accent);
-  flex: none;
+.landing figcaption:before {
+  position: absolute;
+  content: "";
+  top: 50%;
+  right: 100%;
+  width: 1.25rem;
+  border-top: thin dashed var(--accent);
 }
-figcaption b {
-  font-size: 0.78rem;
+.landing figcaption b,
+.landing figcaption svg {
   color: var(--accent);
 }
-figcaption strong {
-  font-weight: 800;
+.landing figcaption strong {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.landing figcaption small {
+  border-top: var(--rule);
+  padding-top: 0.75rem;
+  font-size: 0.88rem;
+}
+.landing .bot i {
+  font-style: normal;
+}
+.landing figcaption b:first-of-type {
+  font-size: 0.9rem;
 }
 .landing main section:not(.hero) {
   padding-block: 5rem;
@@ -442,49 +365,77 @@ figcaption strong {
 .landing .card h3 {
   margin-bottom: 0.5rem;
 }
-.example {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--round);
-  background: var(--surface);
+
+.landing h3 {
+  font: 780 1.4rem/1.35 var(--font-family-body);
+  text-wrap: balance;
 }
-.example img {
-  width: 100%;
-  aspect-ratio: 2.1;
-  object-fit: cover;
+.landing .problems h3 {
+  min-height: 2.8em;
+}
+.landing .problems p {
+  margin-top: 0;
+}
+.landing .example {
   display: block;
-}
-.example small {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
   background: var(--surface);
-  padding: 0.25rem 0.85rem;
-  border-radius: 2rem;
-  font-weight: 750;
+  border: var(--rule);
+  border-radius: var(--round);
+  overflow: hidden;
 }
-.landing .example .card {
-  border: none;
+.landing .example:hover {
+  border-color: var(--accent);
 }
-.landing .card .btn svg {
-  color: inherit;
-  margin: 0;
+.landing .example img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  border-block: var(--rule);
 }
-.landing .card .btn {
-  margin-top: 1rem;
+.landing .example svg,
+.landing .example b {
+  color: var(--accent);
+}
+.example b {
+  font-size: 0.9rem;
+}
+.example p {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+.landing .browser {
+  padding: 0.65rem 0.85rem;
+}
+.browser i {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--line);
+  border-radius: 50%;
+}
+.browser small {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-left: 0.5rem;
 }
 .landing .plan em {
-  font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+  font: 800 clamp(1.35rem, 2.25vw, 1.88rem) / 1.3 var(--font-family-body);
+  font-variant-numeric: tabular-nums;
 }
 .landing .selected {
-  border: 0.125rem solid var(--accent);
+  border-color: var(--accent);
 }
-.landing .plan small {
-  font-size: 0.95rem;
-  margin-bottom: 0.75rem;
+.landing .plan p {
+  padding-bottom: 1rem;
+  border-bottom: var(--rule);
+  width: 100%;
 }
-.landing .plan .btn {
-  margin-top: auto;
+.landing .payoff {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+.faqIntro p {
+  max-width: 23rem;
+  color: var(--muted);
 }
 .landing details {
   border-bottom: var(--rule);
@@ -535,19 +486,6 @@ figcaption strong {
   .landing .benefits b {
     font-size: 0.8rem;
   }
-  .site {
-    width: 65%;
-    font-size: 0.78rem;
-  }
-  .site > :last-child {
-    padding-left: 0.75rem;
-    padding-right: 35%;
-  }
-  .landing figure .phone {
-    right: 0;
-    width: 16rem;
-    font-size: 0.84rem;
-  }
 }
 @media (max-width: 66rem) {
   .landing .hero {
@@ -566,12 +504,6 @@ figcaption strong {
   }
   .landing .actions .btn {
     font-size: 1rem;
-  }
-  .site {
-    font-size: 0.9rem;
-  }
-  .landing figure .phone {
-    right: 4%;
   }
   .landing .benefits b {
     font-size: 0.9rem;
@@ -613,42 +545,6 @@ figcaption strong {
   .landing .benefits svg {
     font-size: 1.1rem;
   }
-  .landing figure {
-    height: 46rem;
-    max-width: 22rem;
-  }
-  .site {
-    width: 92%;
-    top: 1%;
-    left: 4%;
-    transform: rotate(-3deg);
-  }
-  .site img {
-    height: 9rem;
-  }
-  .site > :last-child {
-    display: none;
-  }
-  .landing figure .phone {
-    right: calc(50% - 8.5rem);
-    width: 17rem;
-    top: 24%;
-    transform: none;
-    font-size: 0.9rem;
-  }
-  .landing figcaption {
-    left: 0;
-    right: 0;
-    padding: 0.85rem;
-    font-size: 0.79rem;
-    bottom: 9%;
-  }
-  .landing figcaption i {
-    width: 1.85rem;
-  }
-  .landing figcaption svg {
-    width: 1.15rem;
-  }
   .landing .card {
     padding: 1.25rem;
   }
@@ -662,8 +558,20 @@ figcaption strong {
     font-size: 0.93rem;
     padding-inline: 0.8rem;
   }
-  .landing h3 {
-    font-size: 1.6rem;
+}
+@media (max-width: 22rem) {
+  .landing header .logo {
+    font-size: 1.04rem;
+    white-space: nowrap;
+    gap: 0.22rem;
+  }
+  .landing header .btn {
+    padding-inline: 0.6rem;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  .landing header .btn svg {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -674,5 +582,64 @@ figcaption strong {
   }
   .landing .btn:hover:not(:disabled) {
     transform: none;
+  }
+}
+
+@media (max-width: 76rem) {
+  .landing figure {
+    gap: 1rem;
+  }
+  .landing figcaption {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+  .landing figcaption:before {
+    width: 1rem;
+  }
+}
+@media (max-width: 66rem) {
+  .landing figure .phone {
+    font-size: 0.94rem;
+  }
+  .landing .problems h3 {
+    min-height: auto;
+  }
+}
+@media (max-width: 36rem) {
+  .landing figure {
+    display: flex;
+    flex-direction: column;
+    max-width: 18rem;
+    padding: 0;
+  }
+  .landing figure .phone,
+  .landing figcaption {
+    width: 100%;
+  }
+  .landing figcaption:before {
+    top: -1rem;
+    left: 50%;
+    width: 0;
+    height: 1rem;
+    border-left: thin dashed var(--accent);
+  }
+  .landing .phone .chat {
+    padding: 0.9rem;
+  }
+  .landing .faqIntro .btn {
+    font-size: 0.94rem;
+    padding-inline: 0.9rem;
+  }
+  .landing .plan em {
+    font-size: 1.33rem;
+  }
+  .landing .copy h1 {
+    font-size: 9.1vw;
+  }
+  .landing .example h3 {
+    font-size: 1.35rem;
+  }
+  .landing .problems p {
+    margin: 0;
   }
 }

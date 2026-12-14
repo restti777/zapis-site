@@ -17,11 +17,7 @@ import {
   ArrowUpRight,
   PaperPlaneTilt,
   Check,
-  Scissors,
   CaretLeft,
-  CellSignalFull,
-  WifiHigh,
-  BatteryFull,
   Checks,
   Paperclip,
   Microphone,
@@ -60,40 +56,10 @@ function Mock() {
   const m = c.mock;
   return (
     <figure>
-      <article className="site">
-        <HStack gap={2} vAlign="center">
-          <Scissors size={21} />
-          {m.site}
-          <small>{c.demo}</small>
-        </HStack>
-        <img src={c.demos[0][2]} alt={m.photo} />
-        <VStack gap={3}>
-          <b>{m.services}</b>
-          {m.items.map(([n, v]) => (
-            <HStack key={n} hAlign="between">
-              {n}
-              <strong>{v}</strong>
-            </HStack>
-          ))}
-          <strong className="book">
-            {m.book}
-            <ArrowUpRight />
-          </strong>
-        </VStack>
-      </article>
       <VStack className="phone">
-        <HStack className="status" vAlign="center" gap={1}>
-          {m.clock}
-          <i />
-          <CellSignalFull />
-          <WifiHigh />
-          <BatteryFull />
-        </HStack>
         <HStack className="bot" gap={2} vAlign="center">
           <CaretLeft size={20} />
-          <i>
-            <Scissors size={22} />
-          </i>
+          <i>{c.demos[0][0]}</i>
           <VStack>
             {m.bot}
             <small>{m.status}</small>
@@ -115,16 +81,15 @@ function Mock() {
         </HStack>
       </VStack>
       <figcaption>
-        <i>
-          <PaperPlaneTilt size={25} />
-        </i>
-        <VStack gap={1}>
-          <HStack hAlign="between" vAlign="center">
+        <VStack gap={3}>
+          <HStack gap={2} vAlign="center">
+            <PaperPlaneTilt size={23} />
             <b>{m.notification}</b>
-            <small>{m.now}</small>
           </HStack>
           <strong>{m.request}</strong>
+          <b>{m.time}</b>
           {m.client}
+          <small>{m.confirm}</small>
         </VStack>
       </figcaption>
     </figure>
@@ -250,38 +215,44 @@ function App() {
           </section>
           <section className="wrap" id="examples">
             <h2>{c.examples}</h2>
-            <Grid columns={two} gap={6}>
-              {c.demos.map(([title, text, img, href]) => (
-                <article key={title} className="example">
-                  <img loading="lazy" src={img} alt={title} />
-                  <small>{c.demo}</small>
-                  <VStack gap={3} className="card" align="start">
-                    <h3>{title}</h3>
+            <Grid columns={three} gap={6}>
+              {c.demos.map(([title, sector, text, img, href]) => (
+                <a
+                  key={title}
+                  className="example"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <HStack className="browser" gap={1} vAlign="center">
+                    <i />
+                    <i />
+                    <i />
+                    <small>{new URL(href).host}</small>
+                  </HStack>
+                  <img
+                    loading="lazy"
+                    src={img}
+                    alt={`Первый экран сайта ${title}`}
+                  />
+                  <VStack gap={2} padding={5}>
+                    <HStack hAlign="between" vAlign="center">
+                      <h3>{title}</h3>
+                      <ArrowUpRight size={24} />
+                    </HStack>
+                    <b>
+                      {sector} · {c.demo}
+                    </b>
                     <p>{text}</p>
-                    {href === "#" ? (
-                      <button className="btn outline" disabled>
-                        {c.open} · {c.soon}
-                      </button>
-                    ) : (
-                      <a
-                        className="btn outline"
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {c.open}
-                        <ArrowUpRight />
-                      </a>
-                    )}
                   </VStack>
-                </article>
+                </a>
               ))}
             </Grid>
           </section>
           <section className="wrap" id="price">
             <h2>{c.price}</h2>
             <Grid columns={two} gap={6}>
-              {c.options.map(([name, price, text], i) => (
+              {c.options.map(([name, price, text, ...items], i) => (
                 <VStack
                   gap={4}
                   align="start"
@@ -291,15 +262,24 @@ function App() {
                   <h3>{name}</h3>
                   <em>{price}</em>
                   <p>{text}</p>
-                  {!i && <small>{c.payoff}</small>}
-                  <CTA />
+                  {items.map((item) => (
+                    <HStack key={item} gap={2}>
+                      <Check />
+                      {item}
+                    </HStack>
+                  ))}
                 </VStack>
               ))}
             </Grid>
+            <p className="payoff">{c.payoff}</p>
           </section>
           <section className="wrap" id="faq">
             <Grid columns={two} gap={6}>
-              <h2>{c.faq}</h2>
+              <VStack gap={6} align="start" className="faqIntro">
+                <h2>{c.faq}</h2>
+                <p>{c.faqIntro}</p>
+                <CTA />
+              </VStack>
               <VStack>
                 {c.questions.map(([q, a]) => (
                   <details key={q}>
