@@ -1,7 +1,7 @@
-/demo/mk /demo/mk/index.html 200
-/demo/aurum /demo/aurum/index.html 200
-/demo/morkov /demo/morkov/index.html 200
-/demo/mk/* /demo/mk/index.html 200
-/demo/aurum/* /demo/aurum/index.html 200
-/demo/morkov/* /demo/morkov/index.html 200
+/demo/sever /demo/sever/index.html 200
+/demo/luma /demo/luma/index.html 200
+/demo/puls /demo/puls/index.html 200
+/demo/sever/* /demo/sever/index.html 200
+/demo/luma/* /demo/luma/index.html 200
+/demo/puls/* /demo/puls/index.html 200
 /* /index.html 200

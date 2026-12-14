@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-for (const slug of ['mk', 'aurum', 'morkov']) {
-  const cwd = join(root, '..', `${slug}-demo`);
+const projects = { sever: 'mk-demo', luma: 'aurum-demo', puls: 'morkov-demo' };
+for (const [slug, folder] of Object.entries(projects)) {
+  const cwd = join(root, '..', folder);
   const outDir = join(root, 'dist', 'demo', slug);
   const run = (bin, ...args) => execFileSync(process.execPath,
     [join(cwd, 'node_modules', bin), ...args], { cwd, stdio: 'inherit' });
