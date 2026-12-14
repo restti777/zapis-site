@@ -1,0 +1,678 @@
+.landing .logo i {
+  border-block: none;
+}
+.landing .site > :last-child {
+  padding-right: 36%;
+}
+.landing .site {
+  top: 6%;
+}
+.landing .site img {
+  height: 10.5rem;
+}
+@media (min-width: 66.01rem) and (max-width: 81rem) {
+  .landing .site > :last-child {
+    padding-right: 42%;
+    font-size: 0.77rem;
+  }
+  .landing .site img {
+    height: 10rem;
+  }
+}
+@media (max-width: 35rem) {
+  .landing .site {
+    top: 1%;
+  }
+  .landing .site img {
+    height: 9rem;
+  }
+}
+body {
+  margin: 0;
+}
+.landing,
+.landing .night {
+  --bg: var(--color-background-body);
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --surface: var(--color-background-surface);
+  --accent: var(--color-accent);
+  --line: var(--color-border);
+  --rule: thin solid var(--line);
+  --round: 1.25rem;
+  --button: 0.8rem;
+  --shadow: 0 1.5rem 3rem color-mix(in srgb, var(--ink) 15%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 1rem/1.6 var(--font-family-body);
+}
+.landing * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.landing :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.landing svg {
+  flex: none;
+}
+.landing .wrap {
+  width: min(90%, 77rem);
+  margin-inline: auto;
+}
+.landing header {
+  border-bottom: var(--rule);
+}
+.landing header .wrap {
+  height: 5.75rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.65rem;
+  letter-spacing: -0.06em;
+  font-weight: 850;
+}
+.logo i {
+  width: 1.55rem;
+  height: 1.65rem;
+  transform: skewX(-19deg);
+  border-inline: 0.4rem solid var(--accent);
+  position: relative;
+  margin-inline: 0.25rem;
+}
+.logo i:after {
+  content: "";
+  position: absolute;
+  inset: 0 25%;
+  background: var(--accent);
+}
+.landing a {
+  color: inherit;
+  text-decoration: none;
+}
+.landing nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 3rem);
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+.landing :is(nav, footer) a:hover {
+  color: var(--accent);
+}
+.landing .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.75rem;
+  padding-inline: 1.5rem;
+  background: var(--accent);
+  color: var(--color-on-accent);
+  font: 750 1rem/1.3 var(--font-family-body);
+  border: thin solid transparent;
+  border-radius: var(--button);
+  transition:
+    transform 0.18s,
+    background 0.18s,
+    color 0.18s;
+}
+.landing header .btn,
+.landing .example .btn {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  font-size: 0.92rem;
+}
+.landing .outline,
+.landing .plan:not(.selected) .btn {
+  background: transparent;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.landing .btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-0.1rem);
+}
+.landing .btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.landing .btn:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.landing :focus-visible {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.25rem;
+}
+.landing :is(h1, h2, h3, em) {
+  font: 520 clamp(2.15rem, 3.8vw, 3.25rem) / 1.16 var(--font-family-heading);
+  letter-spacing: -0.028em;
+}
+.landing em {
+  color: var(--accent);
+}
+.landing h1 {
+  font-size: clamp(2.5rem, 4.47vw, 3.85rem);
+  line-height: 1.13;
+}
+.landing h1 em {
+  font: inherit;
+}
+.landing .hero {
+  width: min(calc(90% + 3rem), 80rem);
+  padding-block: 3rem;
+}
+.landing .eyebrow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.eyebrow:before {
+  content: "";
+  width: 2.25rem;
+  height: 0.14rem;
+  background: currentColor;
+}
+.landing .copy > p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  max-width: 31rem;
+  color: var(--muted);
+}
+.landing .actions {
+  margin-top: 0.5rem;
+}
+.benefits b {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.benefits svg,
+.actions .outline svg {
+  font-size: 1.25rem;
+}
+.benefits svg {
+  color: var(--accent);
+}
+.landing figure {
+  position: relative;
+  height: 34rem;
+  isolation: isolate;
+}
+.landing figure:before {
+  content: "";
+  position: absolute;
+  inset: 6% 3% 3% 8%;
+  border-radius: 50%;
+  background: var(--color-background-muted);
+  z-index: -1;
+}
+.site,
+.phone,
+figcaption {
+  position: absolute;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.site {
+  left: 0;
+  top: 10%;
+  width: 61%;
+  border-radius: var(--round);
+  transform: rotate(-5deg);
+  font: 550 0.9rem/1.25 var(--font-family-body);
+}
+.site > :first-child {
+  padding: 1rem 1.25rem;
+  font-weight: 800;
+}
+.site small {
+  margin-left: auto;
+  margin-right: 21%;
+  color: var(--muted);
+}
+.site img {
+  display: block;
+  width: 100%;
+  height: 12.5rem;
+  object-fit: cover;
+  object-position: 70% 40%;
+}
+.site > :last-child {
+  padding: 1.25rem 26% 1.25rem 1.25rem;
+}
+.site b {
+  font: 500 1.35rem var(--font-family-heading);
+}
+.site strong {
+  white-space: nowrap;
+}
+.book {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--surface);
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+}
+.landing figure .phone {
+  position: absolute;
+  right: 3%;
+  top: 0;
+  width: 17.5rem;
+  height: 33rem;
+  background: var(--color-background-muted);
+  border: 0.5rem solid var(--ink);
+  outline: thin solid var(--muted);
+  border-radius: 2.6rem;
+  box-shadow:
+    0 0 0 0.15rem var(--ink),
+    var(--shadow);
+  transform: rotate(4deg);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.status,
+.bot,
+.input {
+  background: var(--surface);
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+}
+.status {
+  font-size: 0.85rem;
+  padding-inline: 1.35rem;
+}
+.status i {
+  margin: auto;
+  width: 4.7rem;
+  height: 1.22rem;
+  background: var(--ink);
+  border-radius: 2rem;
+}
+.status svg {
+  font-size: 1rem;
+}
+.bot {
+  padding: 0.35rem 0.65rem 0.75rem;
+}
+.bot i,
+figcaption i {
+  border-radius: 50%;
+  width: 2.45rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--surface);
+}
+.bot small,
+figcaption small {
+  color: var(--muted);
+  font-weight: 550;
+}
+.chat {
+  padding: 1.25rem 0.8rem;
+}
+.chat p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: start;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface);
+  border-radius: 1rem 1rem 1rem 0.2rem;
+  font-weight: 600;
+}
+.chat p:nth-child(even) {
+  align-self: end;
+  color: var(--surface);
+  background: var(--accent);
+  border-radius: 1rem 1rem 0.2rem 1rem;
+}
+.chat p:last-child svg {
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+.input {
+  margin: auto 0.65rem 1.1rem;
+  color: var(--muted);
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.input svg {
+  font-size: 1.15rem;
+}
+.input svg:last-child {
+  margin-left: auto;
+}
+.phone:after {
+  content: "";
+  position: absolute;
+  bottom: 0.4rem;
+  width: 35%;
+  height: 0.22rem;
+  background: var(--ink);
+  border-radius: 2rem;
+  left: 32%;
+}
+.landing figcaption {
+  right: 1%;
+  bottom: 6%;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  align-items: start;
+  box-shadow: 0 0.7rem 2rem color-mix(in srgb, var(--ink) 22%, transparent);
+}
+figcaption i {
+  background: var(--accent);
+  flex: none;
+}
+figcaption b {
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+figcaption strong {
+  font-weight: 800;
+}
+.landing main section:not(.hero) {
+  padding-block: 5rem;
+}
+.landing main section.wrap + section.wrap {
+  border-top: var(--rule);
+}
+.landing section.wrap > h2 {
+  margin-bottom: 2rem;
+}
+.landing .problems {
+  background: var(--surface);
+  padding-block: 4rem !important;
+}
+.landing h3 {
+  font-size: 1.8rem;
+  line-height: 1.22;
+}
+.landing :is(.problems, .card, .report) svg {
+  color: var(--accent);
+}
+.landing .problems h3 {
+  font: 750 1.22rem/1.4 var(--font-family-body);
+}
+.landing .problems p {
+  display: flex;
+  gap: 0.65rem;
+}
+.landing :is(.problems, .card, details) p,
+.landing footer {
+  color: var(--muted);
+}
+.landing .problems p svg,
+.landing .card svg {
+  margin-top: 0.2rem;
+  font-size: 1.2rem;
+}
+.landing .report {
+  border-top: var(--rule);
+  padding-top: 2rem;
+}
+.landing .card {
+  padding: 2rem;
+  background: var(--surface);
+  border: var(--rule);
+  border-radius: var(--round);
+}
+.landing .card h3 {
+  margin-bottom: 0.5rem;
+}
+.example {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--surface);
+}
+.example img {
+  width: 100%;
+  aspect-ratio: 2.1;
+  object-fit: cover;
+  display: block;
+}
+.example small {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--surface);
+  padding: 0.25rem 0.85rem;
+  border-radius: 2rem;
+  font-weight: 750;
+}
+.landing .example .card {
+  border: none;
+}
+.landing .card .btn svg {
+  color: inherit;
+  margin: 0;
+}
+.landing .card .btn {
+  margin-top: 1rem;
+}
+.landing .plan em {
+  font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+}
+.landing .selected {
+  border: 0.125rem solid var(--accent);
+}
+.landing .plan small {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+.landing .plan .btn {
+  margin-top: auto;
+}
+.landing details {
+  border-bottom: var(--rule);
+}
+.landing summary {
+  cursor: pointer;
+  list-style: none;
+  padding-block: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.landing summary::-webkit-details-marker {
+  display: none;
+}
+.landing summary svg {
+  font-size: 1.5rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+.landing details[open] svg {
+  transform: rotate(45deg);
+}
+.landing details p {
+  padding-bottom: 1.5rem;
+}
+.landing footer {
+  padding-block: 2rem;
+  font-size: 0.9rem;
+}
+.landing footer a {
+  margin-right: auto;
+}
+.landing footer .logo {
+  color: var(--ink);
+}
+@media (max-width: 76rem) {
+  .landing h1 {
+    font-size: 4.15vw;
+  }
+  .landing .actions .btn {
+    font-size: 0.9rem;
+    padding-inline: 1rem;
+  }
+  .landing .benefits b {
+    font-size: 0.8rem;
+  }
+  .site {
+    width: 65%;
+    font-size: 0.78rem;
+  }
+  .site > :last-child {
+    padding-left: 0.75rem;
+    padding-right: 35%;
+  }
+  .landing figure .phone {
+    right: 0;
+    width: 16rem;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 66rem) {
+  .landing .hero {
+    width: min(100%, 46rem);
+    padding-block: 1rem;
+  }
+  .landing h1 {
+    font-size: clamp(2.15rem, 7.4vw, 3.8rem);
+  }
+  .landing nav {
+    display: none;
+  }
+  .landing figure {
+    width: min(100%, 35rem);
+    margin: auto;
+  }
+  .landing .actions .btn {
+    font-size: 1rem;
+  }
+  .site {
+    font-size: 0.9rem;
+  }
+  .landing figure .phone {
+    right: 4%;
+  }
+  .landing .benefits b {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 35rem) {
+  .landing .logo {
+    font-size: 1.2rem;
+    gap: 0.4rem;
+  }
+  .landing .logo i {
+    width: 1.2rem;
+    height: 1.25rem;
+    border-width: 0.3rem;
+  }
+  .landing header .btn {
+    font-size: 0.77rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    gap: 0.4rem;
+  }
+  .landing header .btn svg {
+    width: 1rem;
+  }
+  .landing header .wrap {
+    height: 4.5rem;
+  }
+  .landing .eyebrow {
+    font-size: 0.68rem;
+  }
+  .landing .actions .btn {
+    width: 100%;
+    min-height: 3.25rem;
+  }
+  .landing .benefits b {
+    font-size: 0.79rem;
+    line-height: 1.4;
+  }
+  .landing .benefits svg {
+    font-size: 1.1rem;
+  }
+  .landing figure {
+    height: 46rem;
+    max-width: 22rem;
+  }
+  .site {
+    width: 92%;
+    top: 1%;
+    left: 4%;
+    transform: rotate(-3deg);
+  }
+  .site img {
+    height: 9rem;
+  }
+  .site > :last-child {
+    display: none;
+  }
+  .landing figure .phone {
+    right: calc(50% - 8.5rem);
+    width: 17rem;
+    top: 24%;
+    transform: none;
+    font-size: 0.9rem;
+  }
+  .landing figcaption {
+    left: 0;
+    right: 0;
+    padding: 0.85rem;
+    font-size: 0.79rem;
+    bottom: 9%;
+  }
+  .landing figcaption i {
+    width: 1.85rem;
+  }
+  .landing figcaption svg {
+    width: 1.15rem;
+  }
+  .landing .card {
+    padding: 1.25rem;
+  }
+  .landing main section:not(.hero) {
+    padding-block: 3rem;
+  }
+  .landing h1 {
+    font-size: 9.25vw;
+  }
+  .landing .card .btn {
+    font-size: 0.93rem;
+    padding-inline: 0.8rem;
+  }
+  .landing h3 {
+    font-size: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .landing .btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
