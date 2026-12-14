@@ -29,6 +29,12 @@ import {
   Plus,
   Clock,
   Headset,
+  CalendarBlank,
+  WifiHigh,
+  BatteryHigh,
+  CellSignalFull,
+  UserCircle,
+  Compass,
   ArrowRight,
 } from "@phosphor-icons/react";
 import { createRoot } from "react-dom/client";
@@ -36,43 +42,59 @@ import { CONFIG as c } from "./config";
 
 const two = { minWidth: 360, max: 2, repeat: "fit" } as const;
 const three = { minWidth: 270, max: 3, repeat: "fit" } as const;
-function CTA() {
+function CTA({ label = c.cta }: { label?: string }) {
   return (
     <a className="btn" href={c.telegram}>
       <PaperPlaneTilt size={22} />
-      {c.cta}
+      {label}
     </a>
   );
 }
 function Brand() {
-  return (
-    <strong className="logo">
-      <i aria-hidden="true" />
-      {c.brand}
-    </strong>
-  );
+  return <strong className="logo">{c.brand}</strong>;
 }
 function Mock() {
   const m = c.mock;
   return (
     <figure>
       <VStack className="phone">
+        <HStack className="clock" vAlign="center" gap={1}>
+          <b>{m.clock}</b>
+          <CellSignalFull />
+          <WifiHigh />
+          <BatteryHigh />
+        </HStack>
         <HStack className="bot" gap={2} vAlign="center">
           <CaretLeft size={20} />
-          <i>{c.demos[0][0]}</i>
+          <i>
+            <Compass size={27} />
+          </i>
           <VStack>
             {m.bot}
             <small>{m.status}</small>
           </VStack>
         </HStack>
-        <VStack gap={3} className="chat">
-          {m.messages.map((msg, i) => (
-            <p key={msg}>
-              {i === 4 && <CheckCircle />}
-              {msg}
-              {i % 2 === 1 && <Checks />}
-            </p>
-          ))}
+        <VStack gap={2} className="chat">
+          <small>{m.day}</small>
+          <p>{m.messages[0]}</p>
+          <article className="keys">
+            {m.services.map((label) => (
+              <b key={label}>{label}</b>
+            ))}
+          </article>
+          <p className="sent">
+            {m.messages[1]}
+            <Checks />
+          </p>
+          <p>{m.messages[2]}</p>
+          <p className="sent">
+            {m.messages[3]}
+            <Checks />
+          </p>
+          <p>
+            <CheckCircle />
+            {m.messages[4]}
+          </p>
         </VStack>
         <HStack className="input" vAlign="center" gap={2}>
           <Paperclip />
@@ -86,9 +108,22 @@ function Mock() {
             <PaperPlaneTilt size={23} />
             <b>{m.notification}</b>
           </HStack>
-          <strong>{m.request}</strong>
-          <b>{m.time}</b>
-          {m.client}
+          <strong>{m.title}</strong>
+          <HStack gap={2} vAlign="center">
+            <CalendarBlank size={25} />
+            <VStack gap={1}>
+              <b>{m.time}</b>
+              {m.duration}
+            </VStack>
+          </HStack>
+          <b>{m.request}</b>
+          <HStack gap={2} vAlign="center">
+            <UserCircle size={23} />
+            <VStack>
+              {m.client}
+              <strong className="number">{m.phone}</strong>
+            </VStack>
+          </HStack>
           <small>{m.confirm}</small>
         </VStack>
       </figcaption>
@@ -216,7 +251,7 @@ function App() {
           <section className="wrap" id="examples">
             <h2>{c.examples}</h2>
             <Grid columns={three} gap={6}>
-              {c.demos.map(([title, sector, text, img, href]) => (
+              {c.demos.map(([title, sector, text, img, href, domain]) => (
                 <a
                   key={title}
                   className="example"
@@ -228,7 +263,7 @@ function App() {
                     <i />
                     <i />
                     <i />
-                    <small>{href}</small>
+                    <small>{domain}</small>
                   </HStack>
                   <img
                     loading="lazy"
@@ -238,13 +273,16 @@ function App() {
                   <VStack gap={2} padding={5}>
                     <HStack hAlign="between" vAlign="center">
                       <h3>{title}</h3>
-                      <ArrowUpRight size={24} />
                     </HStack>
                     <b>
                       {sector} · {c.demo}
                     </b>
                     <p>{text}</p>
                   </VStack>
+                  <strong className="openDemo">
+                    {c.open}
+                    <ArrowUpRight size={21} />
+                  </strong>
                 </a>
               ))}
             </Grid>
@@ -268,6 +306,7 @@ function App() {
                       {item}
                     </HStack>
                   ))}
+                  <CTA label={c.write} />
                 </VStack>
               ))}
             </Grid>
