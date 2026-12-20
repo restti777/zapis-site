@@ -22,31 +22,26 @@ import {
   Paperclip,
   Microphone,
   CheckCircle,
-  Chats,
-  Tag,
-  Browser,
-  ChartBar,
   Plus,
-  Clock,
-  Headset,
+  Info,
   CalendarBlank,
   WifiHigh,
   BatteryHigh,
   CellSignalFull,
   UserCircle,
   Compass,
-  ArrowRight,
 } from "@phosphor-icons/react";
 import { createRoot } from "react-dom/client";
+import { lazy, Suspense } from "react";
 import { CONFIG as c } from "./config";
 
 const two = { minWidth: 360, max: 2, repeat: "fit" } as const;
 const three = { minWidth: 270, max: 3, repeat: "fit" } as const;
-function CTA({ label = c.cta }: { label?: string }) {
+function CTA() {
   return (
     <a className="btn" href={c.telegram}>
       <PaperPlaneTilt size={22} />
-      {label}
+      {c.cta}
     </a>
   );
 }
@@ -86,6 +81,11 @@ function Mock() {
             {m.messages[1]}
             <Checks />
           </p>
+          <p>{m.prompt}</p>
+          <p className="sent">
+            {m.master}
+            <Checks />
+          </p>
           <p>{m.messages[2]}</p>
           <p className="sent">
             {m.messages[3]}
@@ -116,7 +116,9 @@ function Mock() {
               {m.duration}
             </VStack>
           </HStack>
-          <b>{m.request}</b>
+          <b>
+            {m.request} · {m.master}
+          </b>
           <HStack gap={2} vAlign="center">
             <UserCircle size={23} />
             <VStack>
@@ -141,12 +143,9 @@ function Hero() {
             <Grid columns={two} gap={8} align="center">
               <VStack gap={6} vAlign="center" className="copy">
                 <strong className="eyebrow">{c.label}</strong>
-                <h1>
-                  {c.headline[0]} <br />
-                  {c.headline[1]} <br />
-                  <em>{c.headline[2]}</em>
-                </h1>
+                <h1>{c.headline}</h1>
                 <p>{c.intro}</p>
+                <VStack gap={1}><strong className="fee">{c.fee}</strong><small>{c.term}</small></VStack>
                 <HStack className="actions" gap={3} wrap="wrap" vAlign="center">
                   <CTA />
                   <a className="btn outline" href="#examples">
@@ -154,16 +153,7 @@ function Hero() {
                     <ArrowDown />
                   </a>
                 </HStack>
-                <HStack gap={6} className="benefits" vAlign="center">
-                  <b>
-                    <Clock />
-                    {c.benefits[0]}
-                  </b>
-                  <b>
-                    <Headset />
-                    {c.benefits[1]}
-                  </b>
-                </HStack>
+                <small>{c.hint}</small>
               </VStack>
               <Mock />
             </Grid>
@@ -192,26 +182,7 @@ function App() {
         </header>
         <main>
           <Hero />
-          <section className="problems">
-            <VStack gap={8} className="wrap">
-              <h2>{c.problems}</h2>
-              <Grid columns={three} gap={8}>
-                {c.pairs.map(([problem, solution], i) => {
-                  const Icon = [Chats, Tag, Browser][i];
-                  return (
-                    <VStack key={problem} gap={3}>
-                      <Icon size={34} />
-                      <h3>{problem}</h3>
-                      <p>
-                        <ArrowRight />
-                        {solution}
-                      </p>
-                    </VStack>
-                  );
-                })}
-              </Grid>
-            </VStack>
-          </section>
+
           <Theme theme={studioTheme} mode="dark">
             <section className="night" id="how">
               <VStack gap={8} className="wrap">
@@ -226,32 +197,17 @@ function App() {
                   ))}
                 </Grid>
                 <HStack gap={3} className="report" vAlign="center">
-                  <ChartBar size={28} />
+                  <Info size={28} />
                   {c.report}
                 </HStack>
               </VStack>
             </section>
           </Theme>
-          <section className="wrap">
-            <h2>{c.included}</h2>
-            <Grid columns={two} gap={6}>
-              {c.lists.map(([title, ...items]) => (
-                <VStack key={title} className="card" gap={4}>
-                  <h3>{title}</h3>
-                  {items.map((text) => (
-                    <HStack gap={3} key={text}>
-                      <Check />
-                      {text}
-                    </HStack>
-                  ))}
-                </VStack>
-              ))}
-            </Grid>
-          </section>
+
           <section className="wrap" id="examples">
             <h2>{c.examples}</h2>
             <Grid columns={three} gap={6}>
-              {c.demos.map(([title, sector, text, img, href, domain]) => (
+              {c.demos.map(([title, sector, img, href, domain]) => (
                 <a
                   key={title}
                   className="example"
@@ -277,7 +233,6 @@ function App() {
                     <b>
                       {sector} · {c.demo}
                     </b>
-                    <p>{text}</p>
                   </VStack>
                   <strong className="openDemo">
                     {c.open}
@@ -287,50 +242,39 @@ function App() {
               ))}
             </Grid>
           </section>
-          <section className="wrap" id="price">
-            <h2>{c.price}</h2>
-            <Grid columns={two} gap={6}>
-              {c.options.map(([name, price, text, ...items], i) => (
-                <VStack
-                  gap={4}
-                  align="start"
-                  key={name}
-                  className={"card plan " + (!i ? "selected" : "")}
-                >
-                  <h3>{name}</h3>
-                  <em>{price}</em>
-                  <p>{text}</p>
-                  {items.map((item) => (
-                    <HStack key={item} gap={2}>
-                      <Check />
-                      {item}
-                    </HStack>
-                  ))}
-                  <CTA label={c.write} />
-                </VStack>
+          <section className="wrap" id="included">
+            <h2>{c.included}</h2>
+            <Grid columns={two} gap={4}>
+              {c.items.map((x) => (
+                <HStack key={x} gap={3} className="included">
+                  <Check size={22} />
+                  {x}
+                </HStack>
               ))}
             </Grid>
-            <p className="payoff">{c.payoff}</p>
+          </section>
+          <section className="wrap" id="price">
+            <h2>{c.price}</h2>
+            <VStack gap={4} align="start" className="card plan selected">
+              <strong className="fee">{c.fee}</strong>
+              <p>{c.term}. После этого подписку можно отменить в любой момент.</p>
+              <p>Если вы пользуетесь Yclients, продолжайте вести расписание там. Бот его не меняет и сам не привлекает клиентов.</p>
+              <CTA />
+            </VStack>
           </section>
           <section className="wrap" id="faq">
-            <Grid columns={two} gap={6}>
-              <VStack gap={6} align="start" className="faqIntro">
-                <h2>{c.faq}</h2>
-                <p>{c.faqIntro}</p>
-                <CTA />
-              </VStack>
-              <VStack>
-                {c.questions.map(([q, a]) => (
-                  <details key={q}>
-                    <summary>
-                      {q}
-                      <Plus />
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                ))}
-              </VStack>
-            </Grid>
+            <h2>{c.faq}</h2>
+            <VStack>
+              {c.questions.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <Plus />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </VStack>
           </section>
           <Theme theme={studioTheme} mode="dark">
             <section className="night">
@@ -341,7 +285,7 @@ function App() {
                 vAlign="center"
                 wrap="wrap"
               >
-                <h2>{c.final}</h2>
+                <VStack gap={3}><h2>{c.final}</h2><p>{c.hint}</p></VStack>
                 <CTA />
               </HStack>
             </section>
@@ -358,4 +302,16 @@ function App() {
     </Theme>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const Office = lazy(() => import("./office"));
+const office = ["/admin", "/login", "/book"].includes(location.pathname);
+createRoot(document.getElementById("root")!).render(
+  office ? (
+    <Theme theme={studioTheme} mode="light">
+      <Suspense fallback={null}>
+        <Office />
+      </Suspense>
+    </Theme>
+  ) : (
+    <App />
+  ),
+);

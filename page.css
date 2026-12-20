@@ -1,8 +1,42 @@
-.landing .logo i {
-  border-block: none;
-}
 body {
   margin: 0;
+}
+.landing.office {
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.office h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.office form,
+.office .record {
+  background: var(--surface);
+  padding: var(--spacing-5);
+  border: var(--rule);
+  border-radius: var(--radius-container);
+}
+.office label:not([hidden]) {
+  display: grid;
+  gap: var(--spacing-2);
+  font-weight: 650;
+  flex: 1 1 10rem;
+}
+.office :is(select, label > input) {
+  width: 100%;
+  padding: var(--spacing-3);
+  border: thin solid var(--muted);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 1rem/1.45 var(--font-family-body);
+  border-radius: var(--radius-element);
+}
+.office .record select {
+  width: auto;
+  max-width: 100%;
+}
+.office [role="alert"] {
+  color: var(--accent);
+  font-weight: 700;
 }
 .landing,
 .landing .night {
@@ -48,20 +82,7 @@ body {
   letter-spacing: -0.06em;
   font-weight: 850;
 }
-.logo i {
-  width: 1.55rem;
-  height: 1.65rem;
-  transform: skewX(-19deg);
-  border-inline: 0.4rem solid var(--accent);
-  position: relative;
-  margin-inline: 0.25rem;
-}
-.logo i:after {
-  content: "";
-  position: absolute;
-  inset: 0 25%;
-  background: var(--accent);
-}
+
 .landing a {
   color: inherit;
   text-decoration: none;
@@ -534,14 +555,6 @@ figcaption small {
   border-bottom: var(--rule);
   width: 100%;
 }
-.landing .payoff {
-  margin-top: 1.5rem;
-  color: var(--muted);
-}
-.faqIntro p {
-  max-width: 23rem;
-  color: var(--muted);
-}
 .landing details {
   border-bottom: var(--rule);
 }
@@ -620,11 +633,7 @@ figcaption small {
     font-size: 1.2rem;
     gap: 0.4rem;
   }
-  .landing .logo i {
-    width: 1.2rem;
-    height: 1.25rem;
-    border-width: 0.3rem;
-  }
+
   .landing header .btn {
     font-size: 0.77rem;
     min-height: 2.75rem;
@@ -737,7 +746,7 @@ figcaption small {
     padding-inline: 0.9rem;
   }
   .landing .plan em {
-    font-size: 1.33rem;
+    font-size: 1.2rem;
   }
   .landing .copy h1 {
     font-size: 9.1vw;
@@ -749,3 +758,74 @@ figcaption small {
     margin: 0;
   }
 }
+
+.landing .fee {
+  font: 800 clamp(1.05rem, 1.8vw, 1.55rem) / 1.3 var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.landing .included {
+  font-weight: 650;
+  align-items: center;
+  padding-block: var(--spacing-4);
+  border-top: var(--rule);
+}
+.included svg {
+  color: var(--accent);
+}
+.landing .night em {
+  font: 750 1.6rem/1.2 var(--font-family-body);
+}
+.landing .plan em {
+  font: 800 clamp(1.15rem, 2vw, 1.72rem) / 1.4 var(--font-family-body);
+  letter-spacing: -0.04em;
+}
+.landing details p {
+  max-width: 48rem;
+}
+.landing .chat p {
+  padding-block: 0.5rem;
+}
+.landing .example img {
+  aspect-ratio: 1.55;
+  object-position: top;
+}
+.landing .example b {
+  color: var(--muted);
+}
+.landing #faq summary:hover {
+  color: var(--accent);
+}
+.landing footer a {
+  font-weight: 750;
+}
+.landing .copy > p {
+  text-wrap: pretty;
+  max-width: 34rem;
+}
+.landing .plan .btn {
+  font-size: 1rem;
+}
+@media (max-width: 36rem) {
+  .landing .plan .btn {
+    font-size: 0.92rem;
+  }
+  .landing .hero .copy {
+    gap: var(--spacing-4);
+  }
+  .landing .actions {
+    gap: var(--spacing-2);
+  }
+  .landing .chat p {
+    font-size: 0.87rem;
+  }
+  .landing .plan em {
+    font-size: 1.13rem;
+  }
+}
+
+.landing .fee, .landing .copy h1 { text-wrap: balance; }
+.landing .copy small { line-height: 1.5; }
+
+.office label, .office select { min-width: 0; }
+.office img { width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: var(--button); }

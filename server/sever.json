@@ -1,0 +1,70 @@
+{
+  "name": "Север",
+  "city": "Москва",
+  "contacts": "",
+  "photos": [
+    "/demo/sever/0.webp"
+  ],
+  "ownerEnv": "TELEGRAM_OWNER_CHAT_ID",
+  "masters": [
+    {
+      "name": "Артём К."
+    },
+    {
+      "name": "Дмитрий С."
+    },
+    {
+      "name": "Игорь В."
+    },
+    {
+      "name": "Максим Л."
+    }
+  ],
+  "services": [
+    {
+      "name": "Мужская стрижка",
+      "minutes": 60,
+      "price": 1800
+    },
+    {
+      "name": "Стрижка + борода",
+      "minutes": 90,
+      "price": 2600
+    },
+    {
+      "name": "Стрижка машинкой",
+      "minutes": 30,
+      "price": 1000
+    },
+    {
+      "name": "Моделирование бороды",
+      "minutes": 45,
+      "price": 1100
+    },
+    {
+      "name": "Королевское бритьё",
+      "minutes": 45,
+      "price": 1300
+    },
+    {
+      "name": "Детская стрижка",
+      "minutes": 45,
+      "price": 1400
+    },
+    {
+      "name": "Отец + сын",
+      "minutes": 90,
+      "price": 2900
+    },
+    {
+      "name": "Камуфляж седины",
+      "minutes": 30,
+      "price": 1500
+    },
+    {
+      "name": "Укладка",
+      "minutes": 20,
+      "price": 900
+    }
+  ]
+}
