@@ -1,0 +1,603 @@
+body {
+  margin: 0;
+}
+.canvas {
+  --paper: var(--color-background-body);
+  --soft: var(--color-background-surface);
+  --ink: var(--color-text-primary);
+  --sub: var(--color-text-secondary);
+  --line: thin solid var(--color-border);
+  --action: var(--color-accent);
+  --on: var(--color-on-accent);
+  --curve: var(--radius-element);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.55 var(--font-family-body);
+  min-height: 100vh;
+}
+.canvas * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.canvas :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.canvas :is(h1, h2, h3) {
+  font-family: var(--font-family-heading);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.canvas h1 {
+  font-size: clamp(2.4rem, 5vw, 5.25rem);
+}
+.canvas h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  margin-bottom: 2rem;
+}
+.canvas h3 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+.canvas p,
+.canvas small,
+.canvas time {
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.canvas small {
+  font-size: 0.91rem;
+}
+.canvas svg {
+  flex: none;
+}
+.canvas a,
+.canvas button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.8rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.canvas :focus-visible {
+  outline: 0.16rem solid var(--ink);
+  outline-offset: 0.25rem;
+}
+.canvas :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.32rem;
+}
+.canvas .primary {
+  padding: 0.9rem 1.45rem;
+  border-radius: var(--curve);
+  background: var(--action);
+  color: var(--on);
+  min-height: 3.4rem;
+  align-self: start;
+  text-align: center;
+}
+.canvas .primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.canvas img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.canvas .frame {
+  width: min(90%, 78rem);
+  margin-inline: auto;
+}
+.canvas header {
+  border-bottom: var(--line);
+}
+.canvas header .frame {
+  height: 5.5rem;
+}
+.canvas nav {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.95rem;
+}
+.wordmark {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.canvas .headerLink {
+  border-bottom: thin solid currentColor;
+}
+.canvas .banner {
+  width: min(calc(90% + 3rem), 81rem);
+  margin: 1rem auto;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--action);
+}
+.intro p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  max-width: 31rem;
+}
+.banner figure img {
+  height: clamp(28rem, 42vw, 38rem);
+  border-radius: var(--curve);
+}
+.canvas main section {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-top: var(--line);
+}
+.canvas .row {
+  display: grid;
+  grid-template-columns: 1fr 6rem 7rem 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  border-bottom: var(--line);
+  padding-block: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.canvas .row:hover {
+  text-decoration: none;
+  background: var(--soft);
+}
+.row strong {
+  text-align: right;
+  white-space: nowrap;
+}
+.row b {
+  font-size: 1.12rem;
+}
+.row time {
+  white-space: nowrap;
+}
+.canvas .filters {
+  margin-bottom: 2rem;
+}
+.filters button {
+  padding: 0.5rem 1rem;
+  border: var(--line);
+  border-radius: var(--curve);
+}
+.filters button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--action);
+  border-color: transparent;
+}
+.person img {
+  aspect-ratio: 4/5;
+  object-position: center 25%;
+  margin-bottom: 0.75rem;
+}
+.person strong {
+  white-space: nowrap;
+}
+.person b {
+  font-size: 0.91rem;
+  color: var(--action);
+}
+.person p {
+  font-size: 0.95rem;
+}
+.strip {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+.strip img {
+  height: clamp(12rem, 24vw, 23rem);
+  border-radius: var(--curve);
+}
+.canvas #booking {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.canvas #booking h2 {
+  margin-bottom: 0;
+}
+.canvas .entry {
+  padding: 2rem;
+  background: var(--soft);
+  border-radius: var(--curve);
+}
+.canvas .quiet {
+  justify-content: space-between;
+  border-bottom: thin solid currentColor;
+}
+.canvas dialog {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.5rem;
+  border: var(--line);
+  width: min(94%, 29rem);
+  max-height: 90dvh;
+  margin: auto;
+  border-radius: var(--curve);
+  overflow: auto;
+}
+.canvas dialog::backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+.canvas form,
+.canvas label {
+  display: grid;
+  gap: 0.85rem;
+}
+.canvas form {
+  padding-top: 1rem;
+}
+.canvas form button.primary {
+  width: 100%;
+}
+.canvas label {
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.canvas :is(input, select) {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--font-family-body);
+  border: thin solid var(--sub);
+  border-radius: var(--radius-inner);
+  padding: 0.7rem;
+}
+.canvas :is(.reply, .bubble) {
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border-radius: var(--radius-container);
+  max-width: 92%;
+  background: var(--soft);
+  color: var(--ink);
+  justify-self: start;
+}
+.canvas .reply {
+  background: var(--action);
+  color: var(--on);
+  justify-self: end;
+}
+.canvas footer {
+  padding: 2rem 0;
+  border-top: var(--line);
+}
+.canvas footer strong {
+  font-size: 1.5rem;
+}
+.canvas footer small {
+  display: block;
+  margin-top: 1.5rem;
+}
+.canvas footer a {
+  min-height: auto;
+}
+@media (max-width: 60rem) {
+  .canvas nav {
+    display: none;
+  }
+  .canvas .intro {
+    padding-block: 1rem;
+  }
+  .canvas .banner {
+    width: min(100%, 48rem);
+    margin: 0 auto;
+  }
+  .banner figure img {
+    height: auto;
+    max-height: 32rem;
+  }
+  .canvas h1 {
+    font-size: clamp(2.35rem, 8vw, 4.2rem);
+  }
+  .canvas #booking {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .canvas .entry {
+    padding: 1.25rem;
+  }
+  .canvas header .frame {
+    height: 4.5rem;
+  }
+  .canvas .wordmark {
+    font-size: 1.55rem;
+  }
+  .canvas .headerLink {
+    font-size: 0.9rem;
+  }
+  .canvas .row {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.65rem;
+  }
+  .canvas .row > :first-child {
+    grid-column: 1/-1;
+  }
+  .canvas .strip {
+    gap: 0.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .canvas .strip img:first-child {
+    grid-column: 1/-1;
+    height: auto;
+  }
+  .canvas .strip img {
+    height: 35vw;
+  }
+  .canvas .person img {
+    aspect-ratio: 1/1;
+  }
+  .canvas .filters button {
+    font-size: 0.88rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .canvas .filters {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 34rem) {
+  .canvas .intro p {
+    font-size: 1rem;
+  }
+  .canvas .intro a.primary,
+  .canvas #booking button.primary {
+    width: 100%;
+    padding-inline: 0.65rem;
+  }
+  .canvas .intro a:not(.primary) {
+    margin: auto;
+  }
+  .canvas .intro > :last-child {
+    row-gap: 0.2rem;
+  }
+  .canvas .person img {
+    object-position: center 18%;
+  }
+  .canvas .wordmark {
+    font-size: 1.38rem;
+  }
+  .canvas .headerLink {
+    font-size: 0.8rem;
+  }
+  .canvas .primary {
+    font-size: 0.93rem;
+  }
+  .canvas #booking button.primary {
+    font-size: 0.86rem;
+  }
+  .canvas .banner figure img {
+    max-height: 24rem;
+  }
+  .canvas .filters {
+    gap: 0.5rem;
+  }
+  .canvas footer a {
+    font-size: 0.9rem;
+  }
+  .canvas dialog {
+    padding: 1.1rem;
+  }
+}
+.canvas.mk {
+  --curve: var(--radius-none);
+}
+.mk :is(h1, h2, .wordmark) {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.mk .wordmark {
+  font: 650 2.45rem/1 var(--font-family-heading);
+  letter-spacing: -0.045em;
+  color: var(--action);
+}
+.mk h1 {
+  font-size: clamp(3.2rem, 5.85vw, 5.7rem);
+  line-height: 1.06;
+}
+.mk h3 {
+  font: 700 1.4rem/1.2 var(--font-family-body);
+}
+.mk .banner img {
+  object-position: 55% center;
+}
+.mk .kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.mk .kicker:before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 0.16rem;
+  background: currentColor;
+}
+.mk #services h2 {
+  margin: 0;
+}
+.mk #services > :first-child {
+  margin-bottom: 2rem;
+}
+.mk .row svg,
+.mk .headerLink {
+  color: var(--action);
+}
+.mk .row b {
+  font-size: 1.24rem;
+}
+.mk .row strong {
+  font-size: 1.18rem;
+}
+.mk .row:hover b {
+  color: var(--action);
+}
+.mk .strip img:nth-child(2) {
+  object-position: 50% 35%;
+}
+.mk #team img {
+  aspect-ratio: 4/5;
+  object-position: 50% 15%;
+}
+@media (max-width: 60rem) {
+  .mk h1 {
+    font-size: clamp(2.5rem, 10vw, 4.8rem);
+  }
+  .mk .kicker {
+    font-size: 0.7rem;
+  }
+  .mk .strip img:nth-child(2) {
+    height: 52vw;
+  }
+  .mk .strip img:nth-child(3) {
+    height: 52vw;
+  }
+}
+
+.canvas footer small {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.canvas #contacts p {
+  max-width: 38rem;
+}
+.canvas .reviews > p {
+  margin: -1rem 0 2rem;
+}
+.canvas blockquote {
+  margin: 0;
+  border-top: var(--line);
+  padding-top: var(--spacing-5);
+}
+.canvas blockquote p {
+  font-size: 1.07rem;
+  color: var(--ink);
+}
+.canvas cite {
+  font-weight: 750;
+  font-style: normal;
+  margin-top: auto;
+}
+.canvas .initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  background: var(--action);
+  color: var(--on);
+  border-radius: var(--curve);
+  font: 700 1.15rem/1 var(--font-family-body);
+}
+.canvas .intro button.primary {
+  align-self: center;
+}
+.canvas #contacts .quiet {
+  text-align: left;
+}
+@media (max-width: 34rem) {
+  .canvas .intro button.primary {
+    width: 100%;
+    padding-inline: 0.65rem;
+  }
+  .canvas #contacts .quiet {
+    font-size: 0.92rem;
+  }
+}
+
+.canvas .person {
+  background: var(--soft);
+  border-radius: var(--curve);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+.canvas .person .initials {
+  margin-bottom: var(--spacing-2);
+}
+.canvas .person p {
+  font-size: 1rem;
+  max-width: 35rem;
+}
+.canvas .person b {
+  min-height: 0;
+  font-size: 1rem;
+}
+.canvas .person .choose {
+  margin-top: auto;
+  color: var(--action);
+  border-bottom: thin solid currentColor;
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-5);
+}
+.works img {
+  aspect-ratio: 1/1;
+  object-position: center 36%;
+}
+.works figcaption {
+  padding-top: var(--spacing-3);
+  font-weight: 700;
+}
+.canvas #services .row {
+  grid-template-columns: 1fr 1.35fr 5rem 7rem 1.3rem;
+  gap: 1rem;
+}
+.canvas #services .row small {
+  line-height: 1.45;
+}
+.canvas #services .row strong {
+  font-variant-numeric: tabular-nums;
+}
+.canvas #services .row time {
+  text-align: right;
+}
+.canvas .banner figure img {
+  object-position: center 43%;
+}
+@media (max-width: 70rem) {
+  .canvas #services .row {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.5rem;
+  }
+  .canvas #services .row b,
+  .canvas #services .row small {
+    grid-column: 1/-1;
+  }
+  .canvas #services .row time {
+    text-align: left;
+  }
+}
+@media (max-width: 45rem) {
+  .works {
+    grid-template-columns: 1fr;
+  }
+  .canvas .person .choose {
+    font-size: 0.93rem;
+  }
+  .canvas .works img {
+    aspect-ratio: 1.15;
+  }
+}
+
+@media(max-width:60rem){
+ .canvas header{position:sticky;top:0;z-index:5;background:var(--paper)}
+ .canvas header .headerLink{background:var(--action);color:var(--on);border:0;border-radius:var(--curve);padding-inline:var(--spacing-4)}
+ .canvas main section{scroll-margin-top:5rem}
+}
+.canvas dialog h3,.canvas .person h3,.canvas #contacts h3{font-family:var(--font-family-body);font-weight:750;letter-spacing:-.03em}
+.canvas dialog select:disabled{color:var(--ink);opacity:1}

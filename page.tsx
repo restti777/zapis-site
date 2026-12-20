@@ -211,7 +211,7 @@ function App() {
                 <a
                   key={title}
                   className="example"
-                  href={href}
+                  href={import.meta.env.BASE_URL + href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -223,7 +223,7 @@ function App() {
                   </HStack>
                   <img
                     loading="lazy"
-                    src={img}
+                    src={import.meta.env.BASE_URL + img}
                     alt={`Первый экран сайта ${title}`}
                   />
                   <VStack gap={2} padding={5}>

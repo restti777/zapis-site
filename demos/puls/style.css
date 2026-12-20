@@ -1,0 +1,692 @@
+body {
+  margin: 0;
+}
+.canvas {
+  --paper: var(--color-background-body);
+  --soft: var(--color-background-surface);
+  --ink: var(--color-text-primary);
+  --sub: var(--color-text-secondary);
+  --line: thin solid var(--color-border);
+  --action: var(--color-accent);
+  --on: var(--color-on-accent);
+  --curve: var(--radius-element);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.55 var(--font-family-body);
+  min-height: 100vh;
+}
+.canvas * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.canvas :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.canvas :is(h1, h2, h3) {
+  font-family: var(--font-family-heading);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.canvas h1 {
+  font-size: clamp(2.4rem, 5vw, 5.25rem);
+}
+.canvas h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  margin-bottom: 2rem;
+}
+.canvas h3 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+.canvas p,
+.canvas small,
+.canvas time {
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.canvas small {
+  font-size: 0.91rem;
+}
+.canvas svg {
+  flex: none;
+}
+.canvas a,
+.canvas button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.8rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.canvas :focus-visible {
+  outline: 0.16rem solid var(--ink);
+  outline-offset: 0.25rem;
+}
+.canvas :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.32rem;
+}
+.canvas .primary {
+  padding: 0.9rem 1.45rem;
+  border-radius: var(--curve);
+  background: var(--action);
+  color: var(--on);
+  min-height: 3.4rem;
+  align-self: start;
+  text-align: center;
+}
+.canvas .primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.canvas img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.canvas .frame {
+  width: min(90%, 78rem);
+  margin-inline: auto;
+}
+.canvas header {
+  border-bottom: var(--line);
+}
+.canvas header .frame {
+  height: 5.5rem;
+}
+.canvas nav {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.95rem;
+}
+.wordmark {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.canvas .headerLink {
+  border-bottom: thin solid currentColor;
+}
+.canvas .banner {
+  width: min(calc(90% + 3rem), 81rem);
+  margin: 1rem auto;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--action);
+}
+.intro p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  max-width: 31rem;
+}
+.banner figure img {
+  height: clamp(28rem, 42vw, 38rem);
+  border-radius: var(--curve);
+}
+.canvas main section {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-top: var(--line);
+}
+.canvas .row {
+  display: grid;
+  grid-template-columns: 1fr 6rem 7rem 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  border-bottom: var(--line);
+  padding-block: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.canvas .row:hover {
+  text-decoration: none;
+  background: var(--soft);
+}
+.row strong {
+  text-align: right;
+  white-space: nowrap;
+}
+.row b {
+  font-size: 1.12rem;
+}
+.row time {
+  white-space: nowrap;
+}
+.canvas .filters {
+  margin-bottom: 2rem;
+}
+.filters button {
+  padding: 0.5rem 1rem;
+  border: var(--line);
+  border-radius: var(--curve);
+}
+.filters button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--action);
+  border-color: transparent;
+}
+.person img {
+  aspect-ratio: 4/5;
+  object-position: center 25%;
+  margin-bottom: 0.75rem;
+}
+.person strong {
+  white-space: nowrap;
+}
+.person b {
+  font-size: 0.91rem;
+  color: var(--action);
+}
+.person p {
+  font-size: 0.95rem;
+}
+.strip {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+.strip img {
+  height: clamp(12rem, 24vw, 23rem);
+  border-radius: var(--curve);
+}
+.canvas #booking {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.canvas #booking h2 {
+  margin-bottom: 0;
+}
+.canvas .entry {
+  padding: 2rem;
+  background: var(--soft);
+  border-radius: var(--curve);
+}
+.canvas .quiet {
+  justify-content: space-between;
+  border-bottom: thin solid currentColor;
+}
+.canvas dialog {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.5rem;
+  border: var(--line);
+  width: min(94%, 29rem);
+  max-height: 90dvh;
+  margin: auto;
+  border-radius: var(--curve);
+  overflow: auto;
+}
+.canvas dialog::backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+.canvas form,
+.canvas label {
+  display: grid;
+  gap: 0.85rem;
+}
+.canvas form {
+  padding-top: 1rem;
+}
+.canvas form button.primary {
+  width: 100%;
+}
+.canvas label {
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.canvas :is(input, select) {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--font-family-body);
+  border: thin solid var(--sub);
+  border-radius: var(--radius-inner);
+  padding: 0.7rem;
+}
+.canvas :is(.reply, .bubble) {
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border-radius: var(--radius-container);
+  max-width: 92%;
+  background: var(--soft);
+  color: var(--ink);
+  justify-self: start;
+}
+.canvas .reply {
+  background: var(--action);
+  color: var(--on);
+  justify-self: end;
+}
+.canvas footer {
+  padding: 2rem 0;
+  border-top: var(--line);
+}
+.canvas footer strong {
+  font-size: 1.5rem;
+}
+.canvas footer small {
+  display: block;
+  margin-top: 1.5rem;
+}
+.canvas footer a {
+  min-height: auto;
+}
+@media (max-width: 60rem) {
+  .canvas nav {
+    display: none;
+  }
+  .canvas .intro {
+    padding-block: 1rem;
+  }
+  .canvas .banner {
+    width: min(100%, 48rem);
+    margin: 0 auto;
+  }
+  .banner figure img {
+    height: auto;
+    max-height: 32rem;
+  }
+  .canvas h1 {
+    font-size: clamp(2.35rem, 8vw, 4.2rem);
+  }
+  .canvas #booking {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .canvas .entry {
+    padding: 1.25rem;
+  }
+  .canvas header .frame {
+    height: 4.5rem;
+  }
+  .canvas .wordmark {
+    font-size: 1.55rem;
+  }
+  .canvas .headerLink {
+    font-size: 0.9rem;
+  }
+  .canvas .row {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.65rem;
+  }
+  .canvas .row > :first-child {
+    grid-column: 1/-1;
+  }
+  .canvas .strip {
+    gap: 0.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .canvas .strip img:first-child {
+    grid-column: 1/-1;
+    height: auto;
+  }
+  .canvas .strip img {
+    height: 35vw;
+  }
+  .canvas .person img {
+    aspect-ratio: 1/1;
+  }
+  .canvas .filters button {
+    font-size: 0.88rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .canvas .filters {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 34rem) {
+  .canvas .intro p {
+    font-size: 1rem;
+  }
+  .canvas .intro a.primary,
+  .canvas #booking button.primary {
+    width: 100%;
+    padding-inline: 0.65rem;
+  }
+  .canvas .intro a:not(.primary) {
+    margin: auto;
+  }
+  .canvas .intro > :last-child {
+    row-gap: 0.2rem;
+  }
+  .canvas .person img {
+    object-position: center 18%;
+  }
+  .canvas .wordmark {
+    font-size: 1.38rem;
+  }
+  .canvas .headerLink {
+    font-size: 0.8rem;
+  }
+  .canvas .primary {
+    font-size: 0.93rem;
+  }
+  .canvas #booking button.primary {
+    font-size: 0.86rem;
+  }
+  .canvas .banner figure img {
+    max-height: 24rem;
+  }
+  .canvas .filters {
+    gap: 0.5rem;
+  }
+  .canvas footer a {
+    font-size: 0.9rem;
+  }
+  .canvas dialog {
+    padding: 1.1rem;
+  }
+}
+.canvas.sport {
+  --curve: 2rem;
+}
+.sport .wordmark {
+  font-weight: 850;
+  font-size: 2rem;
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.sport .kicker {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+.sport h1 {
+  font-weight: 850;
+  font-size: clamp(3rem, 5.7vw, 5.5rem);
+  letter-spacing: -0.07em;
+}
+.sport .banner figure img {
+  border-radius: 2rem 2rem 2rem 8rem;
+  object-position: 62% center;
+}
+.sport .banner figure {
+  order: -1;
+}
+.sport .banner h1 {
+  color: var(--ink);
+}
+.sport .coaches {
+  margin-top: 2rem;
+}
+.sport .coaches img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-position: center 25%;
+}
+@media (max-width: 60rem) {
+  .sport .banner figure {
+    order: 0;
+  }
+  .sport .coaches > * {
+    width: 44%;
+  }
+  .sport .coaches img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+.sport .headerLink {
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2rem;
+  padding-inline: 1.4rem;
+}
+.sport .tracks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.sport .tracks > * {
+  border-top: thin solid var(--ink);
+  padding-top: 1rem;
+}
+.sport .tracks p {
+  font-size: 0.94rem;
+}
+.sport .tracks svg {
+  color: var(--ink);
+  background: var(--action);
+  padding: 0.55rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+}
+.sport .row {
+  grid-template-columns: 5rem 2fr 1fr 5rem 5rem 9rem;
+}
+.sport .row time {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.sport .row a {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--curve);
+  font-size: 0.86rem;
+}
+.sport #directions h2 {
+  margin-bottom: 1rem;
+}
+.sport #schedule h2 {
+  letter-spacing: -0.06em;
+}
+.sport .strip img {
+  object-position: center 32%;
+}
+@media (max-width: 70rem) {
+  .sport .tracks {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .sport .tracks > * {
+    grid-column: span 2;
+  }
+  .sport .tracks > :nth-child(n) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 60rem) {
+  .sport h1 {
+    font-size: clamp(2.6rem, 9.3vw, 4rem);
+  }
+  .sport .row {
+    grid-template-columns: 1fr auto;
+  }
+  .sport .row time:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sport .row > :nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .sport .row strong:first-of-type {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .sport .row a {grid-column:1/-1}
+  .sport .row a {
+    padding: 0.45rem 0.8rem;
+  }
+  .sport .wordmark {
+    font-size: 1.4rem;
+  }
+  .sport .headerLink {
+    padding-inline: 0.8rem;
+  }
+  .sport .banner figure img {
+    border-radius: 2rem;
+  }
+
+  .sport .strip img {
+    border-radius: 1rem;
+  }
+}
+@media (max-width: 40rem) {
+  .sport .tracks {
+    display: flex;
+    flex-direction: column;
+  }
+  .sport .row a {
+    font-size: 0.8rem;
+  }
+  .sport .filters button {
+    font-size: 0.82rem;
+  }
+
+  .sport .wordmark {
+    font-size: 1.2rem;
+  }
+  .sport h2 {
+    font-size: 1.9rem;
+  }
+}
+
+.canvas footer small {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.canvas #contacts p {
+  max-width: 38rem;
+}
+.canvas .reviews > p {
+  margin: -1rem 0 2rem;
+}
+.canvas blockquote {
+  margin: 0;
+  border-top: var(--line);
+  padding-top: var(--spacing-5);
+}
+.canvas blockquote p {
+  font-size: 1.07rem;
+  color: var(--ink);
+}
+.canvas cite {
+  font-weight: 750;
+  font-style: normal;
+  margin-top: auto;
+}
+.canvas .initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  background: var(--action);
+  color: var(--on);
+  border-radius: var(--curve);
+  font: 700 1.15rem/1 var(--font-family-body);
+}
+.canvas .intro button.primary {
+  align-self: center;
+}
+.canvas #contacts .quiet {
+  text-align: left;
+}
+@media (max-width: 34rem) {
+  .canvas .intro button.primary {
+    width: 100%;
+    padding-inline: 0.65rem;
+  }
+  .canvas #contacts .quiet {
+    font-size: 0.92rem;
+  }
+}
+
+.sport .wordmark {
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+}
+.sport .wordmark svg {
+  color: var(--action);
+}
+.sport .banner figure img {
+  object-position: 48% center;
+}
+.sport .initials {
+  border-radius: 50%;
+  width: 2.6rem;
+}
+.sport .passes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+}
+.sport .passes > * {
+  padding: clamp(1rem, 1.8vw, 1.6rem);
+  border-radius: 1.4rem;
+  background: var(--soft);
+}
+.sport .passes > :last-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sport .passes > :last-child :is(h3, p) {
+  color: inherit;
+}
+.sport .passes strong {
+  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.sport .strip img:last-child {
+  object-position: center;
+}
+.sport .tracks > * {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 65rem) {
+  .sport .passes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 34rem) {
+  .sport .passes > * {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .sport .passes p {
+    grid-column: 1/-1;
+  }
+  .sport .passes h3,
+  .sport .passes strong {
+    font-size: 1.22rem;
+  }
+  .sport .passes {
+    grid-template-columns: 1fr;
+  }
+  .sport .wordmark {
+    gap: 0.15rem;
+  }
+  .sport .coaches > * {
+    width: 45%;
+  }
+}
+
+@media(max-width:60rem){
+ .canvas header{position:sticky;top:0;z-index:5;background:var(--paper)}
+ .canvas header .headerLink{background:var(--action);color:var(--on);border:0;border-radius:var(--curve);padding-inline:var(--spacing-4)}
+ .canvas main section{scroll-margin-top:5rem}
+}
+.canvas dialog h3,.canvas .person h3,.canvas #contacts h3{font-family:var(--font-family-body);font-weight:750;letter-spacing:-.03em}
+.canvas dialog select:disabled{color:var(--ink);opacity:1}
