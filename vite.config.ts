@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import { CONFIG } from "./config";
 export default defineConfig({
+  base: process.env.PAGES_BASE || "/",
   plugins: [
     {
       name: "studio-meta",
