@@ -41,6 +41,7 @@ h1 {
   margin: .25em 0 .55em;
   text-wrap: balance;
 }
+.terms b { white-space: nowrap; }
 .terms p { flex: 1 1 33rem; max-width: 41rem; }
 .cta {
   background: var(--accent);

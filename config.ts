@@ -8,10 +8,10 @@ export const CONFIG = {
   term: "Минимум 3 месяца — всего 12 979 ₽",
   hint: "Напишите: название, город и как сейчас принимаете записи",
   get title() {
-    return `Сайт и бот записи для бизнеса — ${this.brand}`;
+    return `Сайт и Telegram-бот для салонов и барбершопов Москвы — ${this.brand}`;
   },
   get description() {
-    return `Сайт и бот записи под ключ. Заявки приходят в Telegram. Запуск ${this.launch}. ${this.fee}. ${this.term}.`;
+    return `Клиенты оставляют заявки на сайте, вы подтверждаете запись в Telegram. Запуск ${this.launch}. ${this.fee}. ${this.term}.`;
   },
   nav: {
     how: "Как работает",
