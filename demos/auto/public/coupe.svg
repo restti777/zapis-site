@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510">
+  <title>Серебристое купе на фоне закатного солнца</title>
+  <rect width="720" height="510" fill="#362d26"/>
+  <circle cx="414" cy="254" r="205" fill="#d96a3b"/>
+  <path fill="#695749" d="M0 278l128-36 65 21 93-15 124 32 191-61 119 27v141H0z"/>
+  <path fill="#493b30" d="M0 251l183 47 299-26 144 15 94-17v106H0z"/>
+  <path fill="#211b16" d="M0 335h720v175H0z"/>
+  <path stroke="#695749" d="M0 355h720M0 363h720M0 387h720M0 415h720M0 472h720"/>
+  <path stroke="#eee0ce" stroke-width="3" d="M0 438h195m54 0h337m53 0h81"/>
+  <ellipse cx="355" cy="378" rx="322" ry="17" fill="#130f0c"/>
+  <defs>
+    <path id="spoke" fill="#ddd4c6" d="M-5-7l-4-31 6-1 5 26 12-24 5 3L6-6z"/>
+    <g id="wheel">
+      <circle r="57" fill="#14110f" stroke="#51483e" stroke-width="2"/>
+      <circle r="42" fill="#272422" stroke="#c1b6a4" stroke-width="3"/>
+      <circle r="31" fill="#544f48"/>
+      <path d="M-29-18q-10 18 0 35h9v-35z" fill="#d96a3b"/>
+      <use href="#spoke"/><use href="#spoke" transform="rotate(45)"/>
+      <use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/>
+      <use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/>
+      <use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/>
+      <circle r="11" fill="#51483e" stroke="#ede2cf" stroke-width="2"/>
+      <circle r="5" fill="#1a1715"/>
+    </g>
+  </defs>
+  <path fill="#161210" d="M64 283h589v59l-84 10H125l-64-17z"/>
+  <path fill="#d6cdbf" d="M51 275l9-29-10-6 69-2c36-5 105-51 176-56 81-6 127 16 214 61 74 9 123 22 149 42l11 22-4 26 12 9-51 3c5-51-26-83-67-82-47 1-72 34-66 87H236c7-49-19-87-66-87s-73 32-66 82l-48-13-11-34z"/>
+  <path fill="#91887d" d="M47 296l64-19q-17 24-14 56l-42-9zm162-37c77 30 180 18 328 0-51 11-56 51-54 76H244q1-56-35-76m394 8 55 18 11 22-4 26-35 3q0-48-27-69"/>
+  <path fill="#f7efdf" d="M61 253q71-23 134-13l258 13 83-6-127 15-222-13zm181 31 208 1-202 13zm319-31 67 21 25 8-29-16z"/>
+  <path fill="#282421" stroke="#f8efdf" stroke-width="3" d="M164 232q92-49 167-44c53 3 98 21 159 56l-258-8z"/>
+  <path fill="#574c41" d="M191 230q35-16 87-31l-26 32zm145-37 47 8 55 35-84-1z"/>
+  <path fill="#d9d0c3" d="M286 192l13-3-18 50-16-3zm88 0 11 3 87 49-11-1z"/>
+  <path fill="none" stroke="#53483f" stroke-width="1.5" d="M274 239l-9 12-3 44 14 32h172l12-69-9-15M622 270l-80-17-47-5"/>
+  <path fill="#25211d" d="M290 254h29l-4 5h-25zm127-8-4-9 6-7 25 2 4 9-16 4 14 8h-11zm-172 89 237-8-6 13H248zm391-30 30 2-4 20-20 1z"/>
+  <path fill="#d96a3b" d="M53 256l60 4-23 9-40 1z"/>
+  <path fill="#fff5df" stroke="#53483f" stroke-width="2" d="M609 272l44 10 8 12-29-6z"/>
+  <use href="#wheel" x="170" y="325"/><use href="#wheel" x="559" y="325"/>
+</svg>
