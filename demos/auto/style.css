@@ -1,0 +1,39 @@
+.auto .wordmark {
+  display: flex;
+  gap: .35em;
+  align-items: center;
+  font-family: var(--font-family-heading);
+}
+.auto .wordmark svg, .auto #process svg, .auto #services .row svg {
+  color: var(--action);
+  font-size: 1.3em;
+}
+.auto .hero {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.auto .hero img {
+  height: auto;
+  border-radius: var(--curve);
+}
+.auto h1 { line-height: 1.1; }
+.auto #services h2 { margin-bottom: 1rem; }
+.auto #services p { max-width: 42rem; margin-bottom: 1.5rem; }
+.auto.canvas #services button.row {
+  width: 100%;
+  grid-template-columns: 1fr 1.35fr 8rem auto;
+}
+.auto #process svg { font-size: 2rem; }
+.auto .summary { display: grid; gap: 1rem; overflow-wrap: anywhere; }
+.auto form strong { color: var(--action); font-size: .9rem; }
+@media (max-width: 70rem) {
+  .auto.canvas #services button.row { grid-template-columns: 1fr auto; }
+  .auto #services .row strong { text-align: left; }
+}
+@media (max-width: 52rem) {
+  .auto .hero { grid-template-columns: 1fr; gap: 1rem; }
+  .auto .hero img { max-height: 22rem; object-position: center 60%; }
+}

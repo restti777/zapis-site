@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { build } from "vite";
 
 const base = process.env.PAGES_BASE || "/";
-for (const slug of ["sever", "luma", "puls"]) {
+for (const slug of ["sever", "luma", "puls", "auto"]) {
   await build({
     root: resolve("demos", slug),
     base: base + "demo/" + slug + "/",
