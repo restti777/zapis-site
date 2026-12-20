@@ -1,0 +1,86 @@
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/oswald/wght.css";
+
+body {
+  --accent: #b94e22;
+  --line: 1px solid #d9cec3;
+  margin: 0 auto;
+  width: min(90%, 70rem);
+  background: #f6f1ea;
+  color: #211a15;
+  font: 500 1rem/1.6 "Manrope Variable", sans-serif;
+}
+header, nav, .terms, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+header { padding: 1rem 0; }
+.brand { font-size: 1.4rem; letter-spacing: -.05em; }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 750;
+  text-decoration: none;
+}
+a:hover, footer a { color: var(--accent); }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+section, footer { border-top: var(--line); padding: clamp(2rem, 4vw, 3.5rem) 0; }
+p, h1, h2, h3 { margin: 0; }
+h1, h2 {
+  font: 550 clamp(2rem, 3vw, 2.75rem)/1.13 "Oswald Variable", sans-serif;
+  letter-spacing: -.03em;
+}
+.intro > p { font-weight: 750; color: var(--accent); }
+h1 {
+  font-size: clamp(2.35rem, 6.7vw, 5.4rem);
+  margin: .25em 0 .55em;
+  text-wrap: balance;
+}
+.terms p { flex: 1 1 33rem; max-width: 41rem; }
+.cta {
+  background: var(--accent);
+  color: #fffdf9;
+  padding: .5rem 1.45rem;
+  gap: .75rem;
+  justify-content: center;
+  border-radius: .55rem;
+}
+.cta:focus-visible { outline-color: #211a15; }
+.cta:hover { background: #211a15; color: #fffdf9; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: 2rem;
+}
+h3, strong { font-size: 1.25rem; letter-spacing: -.035em; font-weight: 800; }
+article p, small { color: #514840; }
+article p { margin-top: .5rem; }
+.grid a { display: block; font-size: .9rem; font-weight: 500; }
+.grid a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: top;
+  border-radius: .5rem;
+  margin-bottom: .8rem;
+}
+strong { display: flex; justify-content: space-between; }
+strong::after { content: "↗"; color: var(--accent); }
+small { display: block; margin-top: 1.5rem; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 48rem) {
+  header, nav, footer { gap: .8rem; }
+  nav { font-size: .9rem; }
+  .grid { grid-template-columns: 1fr; margin-top: 1.5rem; }
+  .cta { flex: auto; }
+  h1 { font-size: clamp(2rem, 9.5vw, 3.75rem); text-wrap: pretty; }
+  br { display: none; }
+}
