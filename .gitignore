@@ -7,3 +7,14 @@ backups/
 *.sqlite*
 *.db*
 server-build/
+.agents/
+.cline/
+.vscode/
+.idea/
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
