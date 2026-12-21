@@ -1,98 +1,124 @@
-import "@astryxdesign/core/reset.css";
-import "@astryxdesign/core/astryx.css";
 import "@fontsource-variable/manrope/wght.css";
 import "@fontsource-variable/oswald/wght.css";
-import { Theme } from "@astryxdesign/core/theme";
-import { HStack, VStack } from "@astryxdesign/core/Layout";
-import { Grid } from "@astryxdesign/core/Grid";
-import { ArrowDown, ArrowUpRight, CarProfile, ClipboardText, Clock, MagnifyingGlass } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Camera, Check, Plus, Receipt, ShieldCheck } from "@phosphor-icons/react";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { studioTheme } from "../../studio";
-import { services, price } from "./catalog";
+import { classes, estimate, price, services, type CarClass } from "./catalog";
 import { Booking } from "./Booking";
 import "./style.css";
 
+const steps = [
+  ["Осмотр", "15 минут", "Вместе отметим повреждения и согласуем состав работ, цену и время выдачи."],
+  ["Работа в боксе", "По расчёту", "Подготовим автомобиль, выполним выбранные работы и покажем этапы на фото."],
+  ["Выдача", "15 минут", "Осмотрим результат под студийным светом и объясним, как ухаживать за покрытием."],
+];
+
+const questions = [
+  ["Когда станет известна точная цена?", "На осмотре мастер проверит состояние лака и салона. До начала работ вы получите смету и сможете убрать лишние позиции."],
+  ["Можно ли выбрать несколько услуг?", "Да. Калькулятор складывает стоимость и часы по каждой позиции. Если этапы можно совместить, мастер уточнит срок на осмотре."],
+  ["Нужно ли мыть автомобиль перед визитом?", "Нет. Подготовку поверхности перед полировкой, оклейкой и нанесением керамики берём на себя. Комплексную мойку выбирайте, если нужна и уборка салона."],
+  ["Как действует гарантия?", "Перед началом работ мастер укажет в заказ-наряде, что покрывает гарантия по каждой услуге, на какой срок и как обратиться за проверкой."],
+  ["Выбор времени бронирует бокс?", "Нет. Мастер должен подтвердить время осмотра. На этой демостранице заявка остаётся только на экране."],
+];
+
 function App() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, select] = useState(0);
-  function book(index = selected) {
-    select(index);
-    dialog.current?.showModal();
-  }
+  const [car, setCar] = useState<CarClass>("Седан");
+  const [selected, setSelected] = useState([0]);
+  const column = classes.indexOf(car);
+  const quote = estimate(car, selected);
+  const duration = quote.hours ? "от " + quote.hours + " ч" : "По расчёту";
   return (
-    <Theme theme={studioTheme} mode="dark">
-      <VStack className="canvas auto" gap={0}>
-        <header>
-          <HStack className="frame" hAlign="between" vAlign="center">
-            <strong className="wordmark"><CarProfile /> Контур</strong>
-            <nav>
-              <a href="#services">Услуги и цены</a>
-              <a href="#process">Как работаем</a>
-              <a href="#booking">Запись</a>
-            </nav>
-            <button className="headerLink" onClick={() => book()}>Записаться <ArrowUpRight /></button>
-          </HStack>
-        </header>
-        <main className="frame">
-          <div className="hero">
-            <VStack gap={5} className="intro">
-              <strong className="kicker">Москва · Демо-студия</strong>
-              <h1>Детейлинг кузова и салона</h1>
-              <p>Уберём следы зимы с кузова, очистим салон и защитим краску от сколов. На осмотре покажем, какие работы нужны вашему автомобилю.</p>
-              <HStack gap={4} wrap="wrap" vAlign="center">
-                <button className="primary" onClick={() => book()}>Выбрать время <ArrowUpRight /></button>
-                <a href="#services">Цены <ArrowDown /></a>
-              </HStack>
-            </VStack>
-            <img src={import.meta.env.BASE_URL + "coupe.svg"} alt="Серебристое купе в профиль" width="720" height="510" />
+    <>
+      <header>
+        <div className="wrap bar">
+          <a className="brand" href="#top">
+            <svg aria-hidden="true" viewBox="0 0 56 32" width="48" height="32" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M1 27 19 5h24L25 27H1ZM13 27 31 5m5 22L54 5"/>
+            </svg>Контур
+          </a>
+          <nav aria-label="На странице">
+            <a href="#services">Услуги и цены</a><a href="#process">Как работаем</a><a href="#faq">Вопросы</a>
+          </nav>
+          <a className="outline" href="#booking">Записаться <ArrowUpRight /></a>
+        </div>
+      </header>
+      <main>
+        <div className="hero">
+          <div className="intro">
+            <p className="label">Детейлинг-ателье · Москва</p>
+            <h1>Детейлинг<br />кузова и салона</h1>
+            <p>Восстановим блеск лака, защитим кузов от сколов и очистим салон. Согласуем смету до начала работ.</p>
+            <a className="primary" href="#services">Рассчитать стоимость <ArrowDown /></a>
           </div>
-          <section id="services">
-            <h2>Услуги и цены</h2>
-            <p>Выберите услугу, чтобы оставить заявку. Цена зависит от размера машины и состояния поверхностей.</p>
-            {services.map(([title, amount, description], i) => (
-              <button key={title} className="row" onClick={() => book(i)}>
-                <b>{title}</b><small>{description}</small>
-                <strong>{price(amount)}</strong><ArrowUpRight />
-              </button>
+          <img src={import.meta.env.BASE_URL + "atelier.webp"} alt="Отражения студийного света на полированном графитовом кузове" fetchPriority="high" />
+        </div>
+        <section className="wrap" id="services">
+          <h2>Услуги и цены</h2>
+          <div className="columns">
+            <div>
+              <fieldset className="classes">
+                <legend>Класс автомобиля</legend>
+                {classes.map(value => (
+                  <label key={value}>
+                    <input type="radio" name="class" checked={value === car} onChange={() => setCar(value)} />
+                    {value}
+                  </label>
+                ))}
+              </fieldset>
+              {services.map((item, i) => (
+                <label key={item.title} className="service">
+                  <input type="checkbox" checked={selected.includes(i)}
+                    onChange={e => setSelected(e.target.checked ? [...selected, i] : selected.filter(n => n !== i))} />
+                  <span className="tick"><Check weight="bold" /></span>
+                  <span><b>{item.title}</b><small>{item.detail}</small></span>
+                  <span className="cost">{price(item.prices[column])}<small>{item.hours[column]} ч</small></span>
+                </label>
+              ))}
+            </div>
+            <aside aria-live="polite" aria-atomic="true">
+              <h3>Ваш расчёт</h3>
+              <p>{car} · Услуг выбрано: {quote.items.length}</p>
+              <strong className="total">{quote.amount ? price(quote.amount) : "0 ₽"}</strong>
+              <div className="line">Работа в боксе <b>{quote.hours ? duration : "—"}</b></div>
+              <small>{quote.amount ? "Цена и время ориентировочные. Мастер уточнит их после осмотра." : "Выберите хотя бы одну услугу для записи."}</small>
+              {quote.amount > 0 && <a className="primary" href="#booking">Выбрать время <ArrowDown /></a>}
+            </aside>
+          </div>
+        </section>
+        <section className="wrap" id="process">
+          <h2>Как проходит работа</h2>
+          <div className="three">
+            {steps.map(([title, time, body], i) => (
+              <article key={title}>
+                <span className="phase">0{i + 1} / {i === 1 ? duration : time}</span>
+                <h3>{title}</h3><p>{body}</p>
+              </article>
             ))}
-          </section>
-          <section id="process">
-            <h2>Как работаем</h2>
-            <Grid columns={{ minWidth: 250, max: 3 }} gap={6}>
-              <VStack gap={3}>
-                <MagnifyingGlass /><h3>Осмотр при вас</h3>
-                <p>Вместе проверим лак и обивку. Отметим сколы и царапины до начала работ.</p>
-              </VStack>
-              <VStack gap={3}>
-                <ClipboardText /><h3>Смета до начала работ</h3>
-                <p>Разберём стоимость по пунктам. Дополнительные работы согласуем отдельно.</p>
-              </VStack>
-              <VStack gap={3}>
-                <Clock /><h3>Время выдачи</h3>
-                <p>Договоримся, когда забирать машину. Учтём сушку салона или выдержку покрытия.</p>
-              </VStack>
-            </Grid>
-          </section>
-          <section id="booking">
-            <VStack gap={4}>
-              <h2>Запись на осмотр</h2>
-              <p>Укажите автомобиль и желаемое время приезда. Мастер подтвердит визит вручную после проверки расписания.</p>
-            </VStack>
-            <VStack gap={3} className="entry">
-              <strong>{services[selected][0]} · {price(services[selected][1])}</strong>
-              <button className="primary" onClick={() => book()}>Заполнить заявку <ArrowUpRight /></button>
-              <small>Демо без отправки и сохранения данных.</small>
-            </VStack>
-          </section>
-          <Booking dialog={dialog} selected={selected} select={select} />
-          <footer>
-            <a href={import.meta.env.BASE_URL + "../../"}>Вернуться к Re Studio</a>
-            <small>«Контур» — вымышленная студия. Цены приведены для примера. Заявки не отправляются и не сохраняются.</small>
-          </footer>
-        </main>
-      </VStack>
-    </Theme>
+          </div>
+          <div className="three benefits">
+            <article><ShieldCheck /><h3>Гарантия</h3><p>Фиксируем условия по каждой работе в заказ-наряде.</p></article>
+            <article><Camera /><h3>Фотоотчёт в Telegram</h3><p>Покажем состояние машины до, во время и после работ.</p></article>
+            <article><Receipt /><h3>Без скрытых доплат</h3><p>Любое изменение сметы сначала согласуем с вами.</p></article>
+          </div>
+        </section>
+        <section id="booking" className="wrap">
+          <h2>Запись на осмотр</h2>
+          <Booking quote={quote} />
+        </section>
+        <section className="wrap columns" id="faq">
+          <h2>Частые вопросы</h2>
+          <div>{questions.map(([question, answer]) => (
+            <details key={question} name="faq">
+              <summary>{question}<Plus /></summary><p>{answer}</p>
+            </details>
+          ))}</div>
+        </section>
+      </main>
+      <footer className="wrap">
+        <a href={import.meta.env.BASE_URL + "../../"}>Re Studio <ArrowUpRight /></a>
+        <small>«Контур» — вымышленное ателье. Цены, сроки и условия приведены для примера. Заявки не отправляются и не сохраняются.</small>
+      </footer>
+    </>
   );
 }
 
