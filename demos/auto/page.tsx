@@ -1,9 +1,10 @@
 import "@fontsource-variable/manrope/wght.css";
 import "@fontsource-variable/oswald/wght.css";
-import { ArrowDown, ArrowUpRight, Camera, Check, Plus, Receipt, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowDown, ArrowUpRight, Camera, Check, Copy, Plus, Receipt, ShieldCheck } from "@phosphor-icons/react";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { classes, estimate, price, services, type CarClass } from "./catalog";
+import { CONFIG } from "../../config";
 import { Booking } from "./Booking";
 import "./style.css";
 
@@ -21,12 +22,48 @@ const questions = [
   ["Выбор времени бронирует бокс?", "Нет. Мастер должен подтвердить время осмотра. На этой демостранице заявка остаётся только на экране."],
 ];
 
+function CopyQuote({ text }: { text: string }) {
+  const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  return (
+    <>
+      <button type="button" className="outline copy" onClick={copy}>
+        {status === "copied" ? <><Check /> Расчёт скопирован</> : <><Copy /> Скопировать расчёт</>}
+      </button>
+      {status === "manual" && (
+        <label className="manual">
+          <small>Браузер не разрешил копирование. Выделите текст и скопируйте вручную.</small>
+          <textarea readOnly rows={6} value={text} onFocus={event => event.currentTarget.select()} />
+        </label>
+      )}
+    </>
+  );
+}
+
 function App() {
   const [car, setCar] = useState<CarClass>("Седан");
   const [selected, setSelected] = useState([0]);
   const column = classes.indexOf(car);
   const quote = estimate(car, selected);
   const duration = quote.hours ? "от " + quote.hours + " ч" : "По расчёту";
+  const copyText = [
+    "Контур · Предварительный расчёт",
+    "Авто: " + quote.car,
+    "Услуги: " + quote.items.map(item => item.title).join(", "),
+    "Время работы: " + duration,
+    "Ориентировочная цена: " + price(quote.amount),
+    "Точную стоимость и срок мастер подтвердит после осмотра.",
+  ].join("\n");
+
   return (
     <>
       <header>
@@ -82,6 +119,7 @@ function App() {
               <div className="line">Работа в боксе <b>{quote.hours ? duration : "—"}</b></div>
               <small>{quote.amount ? "Цена и время ориентировочные. Мастер уточнит их после осмотра." : "Выберите хотя бы одну услугу для записи."}</small>
               {quote.amount > 0 && <a className="primary" href="#booking">Выбрать время <ArrowDown /></a>}
+              {quote.amount > 0 && <CopyQuote key={copyText} text={copyText} />}
             </aside>
           </div>
         </section>
@@ -115,8 +153,13 @@ function App() {
         </section>
       </main>
       <footer className="wrap">
-        <a href={import.meta.env.BASE_URL + "../../"}>Re Studio <ArrowUpRight /></a>
-        <small>«Контур» — вымышленное ателье. Цены, сроки и условия приведены для примера. Заявки не отправляются и не сохраняются.</small>
+        <div>
+          <a href={import.meta.env.BASE_URL + "../../"}>Re Studio <ArrowUpRight /></a>
+          <small>«Контур» — демо-витрина вымышленного ателье. Цены, сроки и условия приведены для примера. Заявки не отправляются и не сохраняются.</small>
+        </div>
+        <a className="primary studio" href={CONFIG.telegram}>
+          Собрать такой же под ваш детейлинг за 48 ч <ArrowUpRight />
+        </a>
       </footer>
     </>
   );

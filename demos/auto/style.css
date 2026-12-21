@@ -107,6 +107,19 @@ aside { position: sticky; top: 1rem; }
 aside p, article p { margin-top: .65rem; }
 .total { display: block; margin: .55em 0; font-size: clamp(2.3rem, 3.7vw, 3.6rem); }
 .line { padding: 1rem 0; border-top: var(--rule); }
+aside .copy { width: 100%; margin-top: .65rem; padding-inline: .5rem; }
+.manual textarea {
+  display: block;
+  width: 100%;
+  margin-top: .6rem;
+  padding: .75rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  border: var(--rule);
+  border-radius: .4rem;
+  resize: vertical;
+}
 aside .primary { width: 100%; margin-top: 1.5rem; }
 .phase { font-variant-numeric: tabular-nums; color: var(--accent); margin-bottom: 1rem; }
 .benefits { margin-top: 2.2rem; }
@@ -136,6 +149,7 @@ summary svg { font-size: 1.4rem; color: var(--accent); }
 details[open] svg { transform: rotate(45deg); }
 details p { padding-bottom: 1.3rem; }
 footer { padding: 2rem 0; }
+footer .studio { max-width: 29rem; padding: 1rem 1.25rem; text-wrap: balance; }
 footer small { max-width: 36rem; }
 @media (min-width: 108rem) { .intro { padding-left: 15rem; } }
 @media (max-width: 60rem) {
@@ -151,6 +165,7 @@ footer small { max-width: 36rem; }
   .benefits { gap: .7rem; }
   #faq h2 { margin: 0; }
   footer { display: block; }
+  footer .studio { margin-top: 1.4rem; }
 }
 @media (max-width: 36rem) {
   .bar { height: 4.5rem; }
