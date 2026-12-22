@@ -1,5 +1,5 @@
 import "@fontsource-variable/manrope/wght.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowUpRight, ArrowsHorizontal, Camera, Check, Copy, Plus,
@@ -93,6 +93,11 @@ function factor(value: number) {
   return (Number.isInteger(value * 100) ? "×" : "≈ ×") + value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
 }
 
+function roundedTotal(amount: number, discount = 0) {
+  const discounted = amount * (100 - discount) / 100;
+  return Math.round(discounted / 1000) * 1000;
+}
+
 function shifts(hours: number) {
   const count = Math.ceil(hours / 10);
   return "≈ " + count + (count === 1 ? " смена" : count < 5 ? " смены" : " смен");
@@ -111,7 +116,7 @@ function CaseStudy() {
       <em>Демо-кейс · Седан</em>
       <h2>{example.title}</h2>
       <p>Задача — убрать круговые следы моек и облегчить уход за кузовом. Проверяем толщину лака, подбираем пасту на тестовом участке и после полировки наносим два слоя керамики.</p>
-      <h3>{price(base.amount * (100 - example.discount) / 100)}</h3>
+      <h3>{price(roundedTotal(base.amount, example.discount))}</h3>
       <p>{duration(base.hours)} с выдержкой покрытия. Скидка пакета {example.discount}% учтена.</p>
       <p>В Telegram — три серии фото под одним светом. До работ, после полировки и перед выдачей. Гарантия на нанесение керамики — 12 месяцев.</p>
       <small>Иллюстрация бокса и пример расчёта. Реальный заказ здесь не показан.</small>
@@ -125,16 +130,18 @@ function Calculator() {
   const column = classes.indexOf(car);
   const active = packages.find(p => p.ids.length === selected.length && p.ids.every(id => selected.includes(id)));
   const base = estimate(car, selected);
-  const saving = Math.round(base.amount * (active?.discount ?? 0) / 100);
-  const quote = { ...base, amount: base.amount - saving };
+  // В Pro оклеиваем только передние зоны риска, без полной оклейки кузова.
+  const film = services[3];
+  const hours = base.hours - (base.items.includes(film) ? film.hours[column] - [16, 18, 20][column] : 0);
+  const quote = { ...base, hours, amount: roundedTotal(base.amount, active?.discount) };
   const title = active?.title ?? "Свой набор";
-  const benefit = saving ? `Скидка ${active?.discount}% · ${saving.toLocaleString("ru-RU")} ₽` : "Без скидки";
+  const benefit = active ? `Скидка ${active.discount}%` : "Без скидки";
   const text = [
     "Контур Pro · Ориентировочная смета",
     `Авто: ${car}`, `Пакет: ${title}`,
     ...quote.items.map(s => "• " + s.title + " — " + price(s.prices[column])),
     benefit, `Срок: ${duration(quote.hours)}`, "Итого: " + price(quote.amount),
-    "Точную стоимость и срок согласуем на осмотре.",
+    "Итог округлён до тысячи рублей. Смету согласуем после осмотра.",
   ].join("\n");
 
   return <>
@@ -152,7 +159,7 @@ function Calculator() {
       }).join(" · ")}. Коэффициенты зависят от услуги и округлены для сравнения. В смете уже учтён класс авто.</p>
       <div className="packs">{packages.map(({ title, ids, discount, icon: Icon }) =>
         <button key={title} aria-pressed={title === active?.title} onClick={() => setSelected(ids)}>
-          <Icon /><b>{title}<small>{price(estimate(car, ids).amount * (100 - discount) / 100)} с учётом скидки</small></b><em>−{discount}%</em>
+          <Icon /><b>{title}<small>{price(roundedTotal(estimate(car, ids).amount, discount))} с учётом скидки</small></b><em>−{discount}%</em>
         </button>
       )}</div>
       <div className="columns">
@@ -175,7 +182,7 @@ function Calculator() {
             <small>Ориентировочная смета · {car}</small>
             <h3>{title}</h3>
             {selected.length ? <>
-              <p>До скидки {price(base.amount)}</p>
+              {active && <p>До скидки {price(base.amount)}</p>}
               <p>{benefit}</p>
               <strong>{price(quote.amount)}</strong>
               <p>{duration(quote.hours)}</p>
@@ -185,7 +192,7 @@ function Calculator() {
             <a className="primary" href="#booking">Запросить осмотр <ArrowDownRight /></a>
             <CopyEstimate key={text} text={text} />
           </>}
-          <small>Одна смена — до 10 ч в боксе. Складываем часы работ и выдержки, округляем вверх до целых смен. Цену и дату выдачи уточнит мастер.</small>
+          <small>Итог округлён до тысячи рублей. Одна смена — до 10 ч в боксе. Складываем часы работ и выдержки, округляем вверх до целых смен. Цену и дату выдачи уточнит мастер.</small>
         </aside>
       </div>
     </section>
@@ -198,18 +205,20 @@ function Calculator() {
 }
 
 function App() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hash = location.hash;
-    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    target.scrollIntoView({ behavior: "instant" });
+    const initialY = window.scrollY;
     let cancelled = false;
-    document.fonts.ready.then(() => requestAnimationFrame(() => {
-      if (!cancelled && location.hash === hash) {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-      }
-    }));
+    document.fonts.ready.then(() => {
+      if (!cancelled && location.hash === hash && window.scrollY === initialY) target.scrollIntoView({ behavior: "instant" });
+    });
     return () => { cancelled = true; };
   }, []);
 
+  const message = encodeURIComponent("Здравствуйте! Хочу согласовать время осмотра автомобиля.");
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -219,7 +228,7 @@ function App() {
         observer.unobserve(entry.target);
       }
     });
-    main.current?.querySelectorAll("h2").forEach(el => observer.observe(el));
+    main.current?.querySelectorAll("section:not(:target) h2").forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -245,7 +254,7 @@ function App() {
       </div>
       <div className="trust">
         <div><Camera />Фотоотчёт в Telegram</div>
-        <div><Receipt />Без скрытых доплат</div>
+        <div><Receipt />Согласуем смету после осмотра</div>
         <div><ShieldCheck />Договор и гарантия</div>
       </div>
       <Comparison />
@@ -259,16 +268,14 @@ function App() {
       </section>
       <section id="contacts">
         <h2>Контакты ателье</h2>
-        <p>Демо · Адрес и номер вымышлены. Кнопки открывают примеры переписки на этой странице.</p>
+        <p>Демо · Адрес и номер вымышлены. В мессенджере выберите получателя сообщения.</p>
         <div className="stages">
           <div><h3>Москва, Сокол</h3>Проезд Мастеров, 0 · бокс 04</div>
-          <div><h3>+7 (000) 000-00-00</h3>Ежедневно с 10:00 до 20:00, кроме 31 декабря и 1 января</div>
-          <div>{["Telegram", "WhatsApp"].map(channel =>
-            <details key={channel}><summary>{channel} · демо <Plus /></summary>
-              <p>Вы → ателье · Хочу показать автомобиль мастеру. Когда можно подъехать?</p>
-              <p>Ателье → вы · Пришлите модель и фото кузова при дневном свете. Предложим время осмотра.</p>
-            </details>
-          )}</div>
+          <div><h3><a href="tel:+70000000000">+7 (000) 000-00-00</a></h3>Ежедневно с 10:00 до 20:00, кроме 31 декабря и 1 января</div>
+          <div className="messengers">
+            <a href={`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${message}`}>Telegram <ArrowUpRight /></a>
+            <a href={`https://wa.me/?text=${message}`}>WhatsApp <ArrowUpRight /></a>
+          </div>
         </div>
       </section>
       <section id="faq">

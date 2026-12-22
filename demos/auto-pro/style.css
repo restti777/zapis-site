@@ -1,7 +1,6 @@
 * { box-sizing: border-box }
 :root {
   --header: 88px;
-  scroll-padding-top: var(--header);
   color-scheme: dark;
   --copper: #e99c69;
   --edge: #323232;
@@ -35,7 +34,7 @@ button, .outline, .primary { padding: 14px 22px; border-radius: 9px; font-size: 
 svg { flex: none; width: 21px; height: 21px }
 header, footer, .heading, .actions, nav, .trust { display: flex; align-items: center; justify-content: space-between; gap: 2vw }
 header, footer, section, .trust { margin-inline: var(--gutter) }
-header { position: sticky; top: 0; z-index: 3; margin: 0; padding-inline: var(--gutter); background: #0a0a0af5; height: var(--header); font-size: 15px }
+header { position: sticky; top: 0; z-index: 3; margin: 0; padding-inline: var(--gutter); background: #0a0a0a; height: var(--header); font-size: 15px }
 header .outline { padding: 11px 20px }
 nav { gap: 3vw; color: #d7d4d2 }
 .logo { font-size: 23px; font-weight: 850; letter-spacing: .06em; gap: 8px }
@@ -53,6 +52,7 @@ sup { font-size: 11px; align-self: flex-start; margin-top: 4px }
 .trust div { flex: 1; font-size: clamp(14px, 1.2vw, 20px) }
 .trust div + div { border-left: 1px solid var(--edge) }
 .trust svg, .packs svg { width: 30px; height: 30px; color: var(--copper) }
+section[id], #estimate { scroll-margin-top: var(--header) }
 section { padding-top: clamp(64px, 7vw, 128px) }
 .heading { align-items: baseline; flex-wrap: wrap; margin-bottom: 28px }
 .heading h2 { margin: 0 }
@@ -163,7 +163,7 @@ footer p { max-width: 56ch }
 .untreated svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .21 }
 .rates { margin-top: 16px; max-width: 76ch; font-size: 14px }
 #contacts .stages { margin-top: 24px }
-#contacts details:first-child { border: none; padding: 0 }
+.messengers { display: flex; gap: 18px; flex-wrap: wrap; align-content: start; color: var(--copper) }
 
 .story { align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .story img { width: 100%; aspect-ratio: 1.4; object-fit: cover; border-radius: 16px }
