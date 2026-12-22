@@ -4,7 +4,7 @@
   color-scheme: dark;
   --copper: #e99c69;
   --edge: #323232;
-  --muted: #b6b4b1;
+  --muted: #d1cfcc;
   --panel: #151515;
   --gutter: max(6vw, (100vw - 1440px) / 2);
   background: #0a0a0a;
@@ -46,13 +46,15 @@ sup { font-size: 11px; align-self: flex-start; margin-top: 4px }
 .intro { position: relative; margin-left: min(7vw, var(--gutter)); padding-block: 46px }
 .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--copper); font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase }
 .eyebrow::before { content: ""; width: 34px; border-top: 1px solid }
+h1 span { display: block; margin-top: .65em; color: var(--copper); font-size: clamp(20px, 2vw, 36px); letter-spacing: -.025em }
 .intro p { font-size: clamp(16px, 1.29vw, 24px); line-height: 1.6; color: #c8c6c4 }
 .actions { margin-top: 34px; justify-content: flex-start; font-size: 15px }
-.trust { gap: 0; padding-block: 36px; border-bottom: 1px solid var(--edge) }
+.trust { gap: 0; padding-block: 24px; border-bottom: 1px solid var(--edge) }
 .trust div { flex: 1; font-size: clamp(14px, 1.2vw, 20px) }
 .trust div + div { border-left: 1px solid var(--edge) }
 .trust svg, .packs svg { width: 30px; height: 30px; color: var(--copper) }
 section[id], #estimate { scroll-margin-top: var(--header) }
+#effect { padding-top: clamp(24px, 3vw, 48px) }
 section { padding-top: clamp(64px, 7vw, 128px) }
 .heading { align-items: baseline; flex-wrap: wrap; margin-bottom: 28px }
 .heading h2 { margin: 0 }
@@ -85,6 +87,8 @@ aside .primary, .copy { width: 100%; margin-top: 14px }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 24px; z-index: 1 }
 .selection strong, .selection a, .confirmation button { display: flex; justify-content: start; margin-top: 20px }
 .selection a { color: var(--copper) }
+/* При загрузке шрифта удерживаем этапы, а не край формы под шапкой. */
+#booking { overflow-anchor: none }
 form { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) }
 input:not([type=radio],[type=checkbox],[type=range]), textarea, select { width: 100%; margin-top: 6px; padding: 13px }
 .stages { gap: 32px }
@@ -94,6 +98,7 @@ summary::-webkit-details-marker { display: none }
 details p { padding-bottom: 24px; max-width: 70ch }
 details[open] svg { transform: rotate(45deg); color: var(--copper) }
 footer { margin-top: 64px; padding-block: 48px; border-top: 1px solid var(--edge); font-size: 14px }
+footer div p { margin-bottom: 16px; color: inherit }
 footer p { max-width: 56ch }
 @media (hover: hover) {
   a:hover, summary:hover { color: var(--copper) }
@@ -153,7 +158,7 @@ footer p { max-width: 56ch }
 }
 
 @media (max-width: 370px) {
-  .actions a:last-child svg { width: 16px }
+  .actions a:last-child svg { display: none }
   .actions .primary { padding-inline: 8px }
 }
 
@@ -177,7 +182,10 @@ footer p { max-width: 56ch }
 .consent input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: var(--copper) }
 form summary { font-size: 15px; text-decoration: underline }
 form details { padding: 0; border: 0 }
-form input:user-invalid { border-color: var(--copper) }
+form input { scroll-margin-block: 110px }
+form [aria-invalid=true] { border-color: var(--copper) }
+.consent input[aria-invalid=true] { outline: 2px solid var(--copper); outline-offset: 2px }
+form .error { color: #ffc098; margin-top: 6px }
 .packs small { font-weight: 500; font-size: 13px }
 @media (max-width: 560px) {
   .subtotal { font-size: 13px }
