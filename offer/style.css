@@ -77,6 +77,7 @@ strong { display: flex; justify-content: space-between; }
 strong::after { content: "↗"; color: var(--accent); }
 small { display: block; margin-top: 1.5rem; }
 footer a:hover { text-decoration: underline; }
+@media (min-width: 48.01rem) { #demos .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 48rem) {
   header, nav, footer { gap: .8rem; }
   nav { font-size: .9rem; }

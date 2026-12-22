@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowUpRight, ArrowsHorizontal, Camera, Check, Copy, Plus,
-  Receipt, ShieldCheck, Columns, Stack, Drop, Shield,
+  Receipt, ShieldCheck, Stack, Drop, Shield,
 } from "@phosphor-icons/react";
-import { Booking } from "../auto/Booking";
+import { Booking } from "./Booking";
+import bay from "./bay.webp";
 import { classes, estimate, price, services, type CarClass } from "../auto/catalog";
 import hero from "./copper.webp";
-import before from "./before.webp";
+
 import after from "./after.webp";
 import "./style.css";
 
@@ -20,7 +21,7 @@ const packages = [
 
 const stages = [
   ["15 минут", "Осмотр", "Под направленным светом находим дефекты лака. Фиксируем объём работ и цену в договоре."],
-  ["По смете", "Работа в боксе", "Готовим поверхность и выполняем выбранные работы. Фотографии каждого этапа отправляем в Telegram."],
+  ["По числу смен", "Работа в боксе", "Готовим поверхность и выполняем выбранные работы. Фотографии каждого этапа отправляем в Telegram."],
   ["15 минут", "Выдача", "Вместе проверяем покрытие под светом ламп. Вы получаете гарантию и памятку по уходу."],
 ];
 
@@ -28,7 +29,9 @@ const questions = [
   ["Что выбрать для защиты от сколов?", "Для бампера, зеркал и передней части капота подойдёт плёнка из пакета «Зоны риска». Керамика облегчает уход за кузовом, но от ударов камней не защищает."],
   ["Как считается скидка?", "Скидка действует при точном совпадении набора услуг с пакетом. При изменении состава смета пересчитывается автоматически. Цены и скидки на этой странице демонстрационные."],
   ["Может ли измениться цена?", "До осмотра расчёт предварительный. Мастер проверит состояние кузова и согласует итоговую смету с вами. Дополнительные работы возможны только с вашего согласия."],
-  ["Что входит в гарантию?", "В договоре указываем срок и условия для каждого покрытия. При обращении мастер осмотрит автомобиль и устранит гарантийные дефекты за счёт ателье."],
+  ["Какой срок гарантии?", "В демо-договоре — 12 месяцев на нанесение керамики и 24 месяца на монтаж плёнки. Если покрытие отслоилось из-за ошибки нанесения, устраняем дефект бесплатно. Сколы от камней и повреждения после ДТП не входят."],
+  ["Нужна ли предоплата?", "Осмотр без предоплаты. Для оклейки после согласования сметы берём 20% стоимости плёнки в счёт заказа. Остаток — при выдаче. В демо оплаты нет."],
+  ["Какие материалы и бренды используете?", "В примере — полиуретановая плёнка и двухслойное керамическое покрытие. Перед началом работ мастер показывает упаковку и фиксирует бренд, серию и партию материала в заказ-наряде. У вымышленного ателье нет подтверждённых поставщиков."],
 ];
 
 function Comparison() {
@@ -41,13 +44,21 @@ function Comparison() {
       </div>
       <div className="comparison">
         <img src={after} alt="Зеркальный блеск покрытия после полировки и керамики" />
-        <img src={before} alt="Потускневший лак с мелкими царапинами" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
+        <div className="untreated" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
+          <img src={after} alt="Имитация потускневшего лака до обработки" />
+          <svg aria-hidden="true" width="100%" height="100%">
+            <pattern id="marks" width="290" height="210" patternUnits="userSpaceOnUse">
+              <path d="M12 95 Q67 17 157 12 M44 65 Q86 24 126 22 M115 184 Q140 125 218 88 M111 201 Q160 109 268 81 M55 146 Q118 104 135 49 M189 55 Q210 71 239 70" fill="none" stroke="white" strokeWidth=".6" />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#marks)" />
+          </svg>
+        </div>
         <span>До</span><span>После</span>
         <div className="divider" style={{ left: split + "%" }}><i><ArrowsHorizontal /></i></div>
         <input aria-label="Сравнить покрытие до и после" type="range" min="0" max="100"
           value={split} onChange={event => setSplit(event.target.valueAsNumber)} />
       </div>
-      <small>Демо-сравнение эффекта · Передвиньте разделитель</small>
+      <small>Демо-сравнение на одном снимке · Слева имитация матового лака, справа глянец</small>
     </section>
   );
 }
@@ -78,6 +89,36 @@ function CopyEstimate({ text }: { text: string }) {
   </>;
 }
 
+function factor(value: number) {
+  return (Number.isInteger(value * 100) ? "×" : "≈ ×") + value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+}
+
+function shifts(hours: number) {
+  const count = Math.ceil(hours / 10);
+  return "≈ " + count + (count === 1 ? " смена" : count < 5 ? " смены" : " смен");
+}
+
+function duration(hours: number) {
+  return shifts(hours) + " · " + hours + " ч";
+}
+
+function CaseStudy() {
+  const example = packages[1];
+  const base = estimate("Седан", example.ids);
+  return <section className="story columns">
+    <img src={bay} alt="Иллюстрация бокса с медным седаном под контрольным светом" loading="lazy" />
+    <div>
+      <em>Демо-кейс · Седан</em>
+      <h2>{example.title}</h2>
+      <p>Задача — убрать круговые следы моек и облегчить уход за кузовом. Проверяем толщину лака, подбираем пасту на тестовом участке и после полировки наносим два слоя керамики.</p>
+      <h3>{price(base.amount * (100 - example.discount) / 100)}</h3>
+      <p>{duration(base.hours)} с выдержкой покрытия. Скидка пакета {example.discount}% учтена.</p>
+      <p>В Telegram — три серии фото под одним светом. До работ, после полировки и перед выдачей. Гарантия на нанесение керамики — 12 месяцев.</p>
+      <small>Иллюстрация бокса и пример расчёта. Реальный заказ здесь не показан.</small>
+    </div>
+  </section>;
+}
+
 function Calculator() {
   const [car, setCar] = useState<CarClass>("Седан");
   const [selected, setSelected] = useState(packages[1].ids);
@@ -89,28 +130,35 @@ function Calculator() {
   const title = active?.title ?? "Свой набор";
   const benefit = saving ? `Скидка ${active?.discount}% · ${saving.toLocaleString("ru-RU")} ₽` : "Без скидки";
   const text = [
-    "Контур Pro · Предварительная смета",
+    "Контур Pro · Ориентировочная смета",
     `Авто: ${car}`, `Пакет: ${title}`,
     ...quote.items.map(s => "• " + s.title + " — " + price(s.prices[column])),
-    benefit, `Срок: от ${quote.hours} ч`, "Итого: " + price(quote.amount),
+    benefit, `Срок: ${duration(quote.hours)}`, "Итого: " + price(quote.amount),
     "Точную стоимость и срок согласуем на осмотре.",
   ].join("\n");
 
   return <>
     <section id="services">
-      <h2>Рассчитать стоимость</h2>
+      <div className="heading">
+        <h2>Рассчитать стоимость</h2>
+        {!!selected.length && <a className="outline" href="#booking">К записи <ArrowDownRight /></a>}
+      </div>
       <div className="classes">{classes.map(c =>
         <button key={c} aria-pressed={car === c} onClick={() => setCar(c)}>{c}</button>
       )}</div>
+      <p className="rates">К седану · {classes.map((c, i) => {
+        const rates = services.map(s => s.prices[i] / s.prices[0]);
+        return c + " " + factor(Math.min(...rates)) + (i ? "–" + factor(Math.max(...rates)) : "");
+      }).join(" · ")}. Коэффициенты зависят от услуги и округлены для сравнения. В смете уже учтён класс авто.</p>
       <div className="packs">{packages.map(({ title, ids, discount, icon: Icon }) =>
         <button key={title} aria-pressed={title === active?.title} onClick={() => setSelected(ids)}>
-          <Icon /><b>{title}</b><em>−{discount}%</em>
+          <Icon /><b>{title}<small>{price(estimate(car, ids).amount * (100 - discount) / 100)} с учётом скидки</small></b><em>−{discount}%</em>
         </button>
       )}</div>
       <div className="columns">
         <div>
           <a className="subtotal" href="#estimate">
-            {selected.length ? price(quote.amount) + " · от " + quote.hours + " ч" : "Нет услуг"}
+            {selected.length ? price(quote.amount) + " · " + shifts(quote.hours) : "Нет услуг"}
             <span>К смете ↓</span>
           </a>
           <h3>Состав пакета</h3>
@@ -119,36 +167,49 @@ function Calculator() {
             <input type="checkbox" checked={selected.includes(i)}
               onChange={e => setSelected(e.target.checked ? [...selected, i] : selected.filter(id => id !== i))} />
             <b>{s.title}</b><span>{price(s.prices[column])}</span>
-            <small>{s.detail}</small>
+            <small>{s.detail} {factor(s.prices[column] / s.prices[0])} к седану.</small>
           </label>)}
         </div>
         <aside id="estimate">
           <div aria-live="polite">
-            <small>Смета · {car}</small>
+            <small>Ориентировочная смета · {car}</small>
             <h3>{title}</h3>
             {selected.length ? <>
+              <p>До скидки {price(base.amount)}</p>
               <p>{benefit}</p>
               <strong>{price(quote.amount)}</strong>
-              <p>Время работы · от {quote.hours} ч</p>
+              <p>{duration(quote.hours)}</p>
             </> : <p>Выберите хотя бы одну услугу</p>}
           </div>
           {!!selected.length && <>
-            <a className="primary" href="#booking">Выбрать время <ArrowDownRight /></a>
+            <a className="primary" href="#booking">Запросить осмотр <ArrowDownRight /></a>
             <CopyEstimate key={text} text={text} />
           </>}
-          <small>Демо-расчёт. Итоговую цену и срок согласуем после осмотра.</small>
+          <small>Одна смена — до 10 ч в боксе. Складываем часы работ и выдержки, округляем вверх до целых смен. Цену и дату выдачи уточнит мастер.</small>
         </aside>
       </div>
     </section>
     <section id="booking">
       <h2>Запись на осмотр</h2>
-      <p>{title} · {benefit}</p>
-      <Booking quote={quote} />
+      {selected.length > 0 && <p>{title} · {benefit}</p>}
+      <Booking key={text} quote={quote} text={text} />
     </section>
   </>;
 }
 
 function App() {
+  useEffect(() => {
+    const hash = location.hash;
+    if (!hash) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (!cancelled && location.hash === hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+      }
+    }));
+    return () => { cancelled = true; };
+  }, []);
+
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -165,19 +226,20 @@ function App() {
   return <>
     <header>
       <a className="logo" href="#top"><i />КОНТУР <sup>PRO</sup></a>
-      <nav><a href="#effect">До и после</a><a href="#services">Пакеты</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a></nav>
+      <nav><a href="#effect">До и после</a><a href="#services">Пакеты</a><a href="#process">Этапы</a><a href="#contacts">Контакты</a><a href="#faq">Вопросы</a></nav>
       <a className="outline" href="#booking">Записаться <ArrowUpRight /></a>
     </header>
     <main ref={main}>
       <div className="hero">
         <img src={hero} fetchPriority="high" alt="Бронзовое спортивное купе с зеркальным блеском кузова, вид сзади в три четверти" />
         <div className="intro">
+          <div className="demo">Демо-витрина · Данные вымышлены</div>
           <div className="eyebrow">Детейлинг-ателье · Москва</div>
           <h1>Детейлинг<br />и защита</h1>
           <p>Полировка, керамика и оклейка плёнкой.<br />Подберите уход для вашего автомобиля.</p>
           <div className="actions">
             <a className="primary" href="#services">Рассчитать стоимость <ArrowDownRight /></a>
-            <a href="#effect"><Columns /> До и после</a>
+            <a href="#effect"><ArrowsHorizontal /> До и после</a>
           </div>
         </div>
       </div>
@@ -187,12 +249,27 @@ function App() {
         <div><ShieldCheck />Договор и гарантия</div>
       </div>
       <Comparison />
+      <CaseStudy />
       <Calculator />
       <section id="process">
         <h2>Как проходит работа</h2>
         <div className="stages">{stages.map(([time, name, detail], i) =>
           <div key={name}><em>0{i + 1} / {time}</em><h3>{name}</h3><p>{detail}</p></div>
         )}</div>
+      </section>
+      <section id="contacts">
+        <h2>Контакты ателье</h2>
+        <p>Демо · Адрес и номер вымышлены. Кнопки открывают примеры переписки на этой странице.</p>
+        <div className="stages">
+          <div><h3>Москва, Сокол</h3>Проезд Мастеров, 0 · бокс 04</div>
+          <div><h3>+7 (000) 000-00-00</h3>Ежедневно с 10:00 до 20:00, кроме 31 декабря и 1 января</div>
+          <div>{["Telegram", "WhatsApp"].map(channel =>
+            <details key={channel}><summary>{channel} · демо <Plus /></summary>
+              <p>Вы → ателье · Хочу показать автомобиль мастеру. Когда можно подъехать?</p>
+              <p>Ателье → вы · Пришлите модель и фото кузова при дневном свете. Предложим время осмотра.</p>
+            </details>
+          )}</div>
+        </div>
       </section>
       <section id="faq">
         <h2>Вопросы и ответы</h2>

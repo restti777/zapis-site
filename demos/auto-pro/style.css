@@ -1,5 +1,7 @@
 * { box-sizing: border-box }
 :root {
+  --header: 88px;
+  scroll-padding-top: var(--header);
   color-scheme: dark;
   --copper: #e99c69;
   --edge: #323232;
@@ -26,14 +28,14 @@ a, button, summary, .trust div, .toast {
 button, input, select, textarea { font: inherit; border: 1px solid var(--edge); border-radius: 9px; background: var(--panel); min-width: 0 }
 button, summary, label, select, input[type=range] { cursor: pointer }
 button, .outline, .primary { padding: 14px 22px; border-radius: 9px; font-size: 15px; font-weight: 700 }
-.outline { background: #17171788; border: 1px solid #ffffff50; backdrop-filter: blur(10px) }
+.outline { background: #17171788; border: 1px solid #ffffff50 }
 .primary { background: var(--copper); color: #17100c; border: 0; min-height: 54px }
 :disabled { opacity: .5; cursor: default }
 :focus-visible { outline: 3px solid var(--copper); outline-offset: 4px }
 svg { flex: none; width: 21px; height: 21px }
 header, footer, .heading, .actions, nav, .trust { display: flex; align-items: center; justify-content: space-between; gap: 2vw }
 header, footer, section, .trust { margin-inline: var(--gutter) }
-header { height: 88px; font-size: 15px }
+header { position: sticky; top: 0; z-index: 3; margin: 0; padding-inline: var(--gutter); background: #0a0a0af5; height: var(--header); font-size: 15px }
 header .outline { padding: 11px 20px }
 nav { gap: 3vw; color: #d7d4d2 }
 .logo { font-size: 23px; font-weight: 850; letter-spacing: .06em; gap: 8px }
@@ -58,18 +60,18 @@ section { padding-top: clamp(64px, 7vw, 128px) }
 .comparison img, .comparison input { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover }
 .comparison input { opacity: 0; margin: 0; cursor: ew-resize; touch-action: pan-y }
 .comparison:focus-within { outline: 2px solid var(--copper); outline-offset: 4px }
-.comparison span, .divider i, .toast { background: #101010b8; border: 1px solid #ffffff55; backdrop-filter: blur(10px); border-radius: 40px }
+.comparison span, .divider i, .toast { background: #101010b8; border: 1px solid #ffffff55; border-radius: 40px }
 .comparison span { position: absolute; top: 16px; left: 16px; padding: 6px 16px; font-size: 14px }
 .comparison span + span { left: auto; right: 16px }
 .divider { position: absolute; height: 100%; width: 2px; background: white; display: grid; place-items: center }
-.divider i { backdrop-filter: none; background: #161616; display: grid; place-items: center; width: 50px; height: 50px; transform: translateX(-48%) }
+.divider i { background: #161616; display: grid; place-items: center; width: 50px; height: 50px; transform: translateX(-48%) }
 .subtotal { display: none }
-.classes, .packs, .stages, .slots, .contact, .columns { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.classes, .packs, .stages, .columns { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .classes { max-width: 555px; gap: 6px }
 .packs, .columns { margin-top: 32px }
 .packs button { padding: 24px; text-align: left; justify-content: flex-start }
 .packs em { margin-left: auto }
-button[aria-pressed=true], .slots label:has(:checked) { border-color: var(--copper); background: #281e18; color: var(--copper) }
+button[aria-pressed=true] { border-color: var(--copper); background: #281e18; color: var(--copper) }
 .columns { grid-template-columns: minmax(0, 1.4fr) minmax(330px, 1fr); align-items: start; gap: 5vw }
 .service { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; padding-block: 20px; border-bottom: 1px solid var(--edge) }
 .service small { grid-column: 2 / -1; margin: 0 }
@@ -85,12 +87,6 @@ aside .primary, .copy { width: 100%; margin-top: 14px }
 .selection a { color: var(--copper) }
 form { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) }
 input:not([type=radio],[type=checkbox],[type=range]), textarea, select { width: 100%; margin-top: 6px; padding: 13px }
-.contact { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.slots { border: 0; padding: 0; min-width: 0; gap: 8px }
-legend { padding-bottom: 8px }
-.slots label { position: relative; text-align: center; border: 1px solid var(--edge); padding: 10px; border-radius: 8px }
-.slots input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
-.slots label:focus-within { outline: 2px solid white }
 .stages { gap: 32px }
 .stages div, details { border-top: 1px solid var(--edge); padding-top: 22px }
 summary { display: flex; justify-content: space-between; font-size: clamp(17px, 1.5vw, 24px); padding-bottom: 22px; list-style: none }
@@ -118,7 +114,7 @@ footer p { max-width: 56ch }
 }
 @media (max-width: 900px) {
   nav { display: none }
-  .subtotal { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; padding-block: 14px; background: #0a0a0af5; color: var(--copper); border-bottom: 1px solid var(--edge) }
+  .subtotal { position: sticky; top: var(--header); z-index: 1; display: flex; justify-content: space-between; padding-block: 14px; background: #0a0a0af5; color: var(--copper); border-bottom: 1px solid var(--edge) }
   .packs, .columns, .stages { grid-template-columns: minmax(0, 1fr) }
   .columns { gap: 26px }
   .trust div { flex-direction: column; text-align: center; padding-inline: 6px }
@@ -135,7 +131,7 @@ footer p { max-width: 56ch }
 }
 @media (max-width: 560px) {
   :root { --gutter: 5vw; font-size: 14px }
-  header { height: 68px }
+  :root { --header: 68px }
   .logo { font-size: 17px; gap: 5px }
   .logo i { transform: skew(-28deg) scale(.8) }
   sup { font-size: 9px }
@@ -152,11 +148,39 @@ footer p { max-width: 56ch }
   .packs { gap: 8px; margin-top: 16px }
   .service span { grid-column: 2 }
   .service { grid-template-columns: auto 1fr }
-  .contact { grid-template-columns: minmax(0, 1fr) }
   input, select, textarea { font-size: 16px }
   .primary, .copy { padding-inline: 12px; font-size: 14px }
 }
 
 @media (max-width: 370px) {
-  .actions a:last-child svg { display: none }
+  .actions a:last-child svg { width: 16px }
+  .actions .primary { padding-inline: 8px }
+}
+
+.demo { display: inline-block; font-size: 13px; font-weight: 700; margin-bottom: 20px; padding: 6px 12px; background: #281e18; border: 1px solid var(--copper); border-radius: 6px; color: var(--copper) }
+.untreated { position: absolute; inset: 0 }
+.untreated img { filter: saturate(.48) contrast(.65) brightness(1.13) }
+.untreated svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .21 }
+.rates { margin-top: 16px; max-width: 76ch; font-size: 14px }
+#contacts .stages { margin-top: 24px }
+#contacts details:first-child { border: none; padding: 0 }
+
+.story { align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.story img { width: 100%; aspect-ratio: 1.4; object-fit: cover; border-radius: 16px }
+.story h2 { font-size: clamp(26px, 3vw, 46px); margin-block: 12px 20px }
+.story p + p { margin-top: 16px }
+.message { white-space: pre-line; overflow-wrap: anywhere; color: inherit; margin-block: 18px }
+.selection button { margin: 8px 8px 4px 0 }
+@media (max-width: 900px) { .story { grid-template-columns: minmax(0, 1fr) } }
+
+.consent { display: flex; align-items: flex-start; gap: 10px }
+.consent input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: var(--copper) }
+form summary { font-size: 15px; text-decoration: underline }
+form details { padding: 0; border: 0 }
+form input:user-invalid { border-color: var(--copper) }
+.packs small { font-weight: 500; font-size: 13px }
+@media (max-width: 560px) {
+  .subtotal { font-size: 13px }
+  .packs button { gap: 8px; padding: 12px }
+  .packs small { font-size: 12px }
 }
